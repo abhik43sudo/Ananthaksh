@@ -1,0 +1,15 @@
+# Blender MTL File: 'untitled.blend'
+# Material Count: 1
+
+newmtl Plaster10.001
+Ns 60.000013
+Ka 1.000000 1.000000 1.000000
+Kd 1.000000 1.000000 1.000000
+Ks 0.297000 0.297000 0.297000
+Ke 0.0 0.0 0.0
+Ni 1.500000
+d 1.000000
+illum 2
+map_Bump SCENE01/plaster10-nmap-scene01.dds
+map_Kd SCENE01/plaster10-scene01.dds
+map_Ks SCENE01/plaster10-specmap-scene01.dds

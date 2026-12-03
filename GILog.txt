@@ -1,0 +1,836 @@
+C++ standard: 201402
+Initialized: 1
+Category: MODELS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\models\empty_room.obj
+Initialized: 1
+Category: MODELS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\models\cube.obj
+Initialized: 1
+Category: MODELS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\models\desk.obj
+Initialized: 1
+Category: MODELS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\models\desk_books.obj
+Initialized: 1
+Category: MODELS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\models\radiator.obj
+Initialized: 1
+Category: MODELS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\models\sofa_chair.obj
+Initialized: 1
+Category: MODELS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\models\suitcase.obj
+Initialized: 1
+Category: MODELS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\models\standing_lamp.obj
+Initialized: 1
+Category: MODELS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\models\table.obj
+Initialized: 1
+Category: MODELS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\models\chair.obj
+Initialized: 1
+Category: MODELS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\models\lamp2.obj
+Initialized: 1
+Category: MODELS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\models\dustbin.obj
+Initialized: 1
+Category: MODELS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\models\trunk.obj
+Initialized: 1
+Category: MODELS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\models\dresser.obj
+Initialized: 1
+Category: MODELS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\models\emptyroom-scene01.obj
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\gbuffer\gbuffer.vsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\gbuffer\gbuffer.fsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\voxel\gridFill_FineG.vsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\voxel\gridFill_FineG.gsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\voxel\gridFill_FineG.fsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\voxel\gridFill_CoarseG.vsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\voxel\gridFill_CoarseG.gsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\voxel\gridFill_CoarseG.fsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\quad\postQuad.vsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\globalillum\globalIllum.gsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\voxel\gridVis.fsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\pointlight\pointLight.fsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\pointlight\pointLight.vsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\pointlight\pointLightShadowMap.fsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\pointlight\pointLightShadowMap.vsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\dirlight\dirLight.gsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\dirlight\dirLight.fsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\quad\postQuad.vsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\dirlight\shadowMapDir.vsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\gridillum\grid.vsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\gridillum\grid.gsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\gridillum\dirLightGrid_FineGrid.fsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\gridillum\grid.vsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\gridillum\grid.gsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\gridillum\dirLightGrid_CoarseGrid.fsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\gridillum\grid.vsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\gridillum\grid.gsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\gridillum\pointLightGrid_FineGrid.fsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\gridillum\grid.vsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\gridillum\grid.gsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\gridillum\pointLightGrid_CoarseGrid.fsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\lightpropagate\lightPropagte_FineGrid_With_Occlusion.csh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\lightpropagate\lightPropagte_FineGrid_Without_Occlusion.csh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\lightpropagate\lightPropagte_CoarseGrid_With_Occlusion.csh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\lightpropagate\lightPropagte_CoarseGrid_Without_Occlusion.csh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\globalillum\globalIllum.gsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\globalillum\globalIllum.fsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\quad\postQuad.vsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\globalillum\gridClear.csh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\dirlight\dirLight.gsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\godrays\godRaysOcclusion.fsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\quad\postQuad.vsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\dirlight\dirLight.gsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\godrays\godRaysRadialBlur.fsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\quad\postQuad.vsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\smoke\smoke.fsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\smoke\smoke.vsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\mesh\wireframe.fsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\mesh\wireframe.vsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\quad\postQuad.gsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\finalpass\finalPass.fsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\quad\postQuad.vsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\quad\postQuad.gsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\finalpass\finalPassWithEffect.fsh
+Initialized: 1
+Category: SHADERS
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\shaders\quad\postQuad.vsh
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric1-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric1-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric1-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric1-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric1-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric1-specmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric3-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric3-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric3-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric3-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric3-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric3-specmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster0-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster0-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster0-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster0-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster0-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster0-specmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster1-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster1-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster1-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster1-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster1-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster1-specmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\blackboard-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\blackboard-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\blackboard-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\blackboard-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\blackboard-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\blackboard-specmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood0-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood0-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood0-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood0-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood0-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood0-specmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood1-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood1-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood1-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood1-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood1-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood1-specmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood2-nmap-scene01-copy.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood2-nmap-scene01-copy.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood2-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood2-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood2-specmap-scene01-copy.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood2-specmap-scene01-copy.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood7-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood7-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood7-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood7-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood7-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood7-specmap-scene01.dds
+1
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster0-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster0-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster0-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster0-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster0-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster0-specmap-scene01.dds
+1
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood3-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood3-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood3-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood3-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood3-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood3-specmap-scene01.dds
+1
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster9-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster9-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster9-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster9-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster9-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster9-specmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster10-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster10-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster10-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster10-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster10-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster10-specmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster11-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster11-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster11-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster11-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster11-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster11-specmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster12-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster12-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster12-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster12-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster12-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster12-specmap-scene01.dds
+1
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster6-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster6-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster6-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster6-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster6-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster6-specmap-scene01.dds
+1
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric0-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric0-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric0-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric0-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric0-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric0-specmap-scene01.dds
+1
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster0-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster0-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster0-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster0-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster0-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster0-specmap-scene01.dds
+1
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster5-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster5-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster5-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster5-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster5-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster5-specmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood2-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood2-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood2-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood2-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood2-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood2-specmap-scene01.dds
+1
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood2-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood2-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood2-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood2-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood2-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood2-specmap-scene01.dds
+1
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood4-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood4-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood4-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood4-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood4-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood4-specmap-scene01.dds
+1
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric1-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric1-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric1-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric1-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric1-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\fabric1-specmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster5-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster5-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster5-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster5-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster5-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster5-specmap-scene01.dds
+1
+		.mtl File Could Not Be Loaded.
+
+0
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster10-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster10-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster10-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster10-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster10-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\plaster10-specmap-scene01.dds
+1
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood5-nmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood5-nmap-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood5-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood5-scene01.dds
+Initialized: 1
+Category: TEXTURES
+Inside Get Path 
+After entry 
+Resolved D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood5-specmap-scene01.dds
+Texture File Path D:\WORK\RTR\PLAYGROUND\WINDOWS\DIRECTX\F-DEMO\ANANTHAKSH\MEDIA\textures\SCENE01\wood5-specmap-scene01.dds
+1
+
