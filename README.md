@@ -10,7 +10,7 @@ A major highlight of the project is the implementation of **Rasterized Voxel-Bas
 
 Watch Ananthaksh in action:
 
-[Ananthaksh — C++ DirectX 11 Game Engine Demo](https://youtu.be/03l1woICnE4)
+[Ananthaksh — C++ DirectX 11 Game Engine Demo]([https://youtu.be/03l1woICnE4](https://youtu.be/kkHBpQAb6to))
 
 ## Key Graphics Features
 
