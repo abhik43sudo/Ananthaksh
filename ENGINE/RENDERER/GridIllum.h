@@ -53,6 +53,7 @@ public:
 
     RenderTarget *GetLightRT(int gridType, int index) const;
 
+
     void SetRenderer(Renderer* renderer);
 
     void Deallocate();

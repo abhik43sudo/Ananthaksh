@@ -37,13 +37,17 @@
 #include "Smoke.h"
 #include "PathManager.h"
 
+
     enum RENDER_MODE
     {
-        RENDER_MODE_NORMAL = 0,
+        RENDER_MODE_ILLUMINATED = 0,
         RENDER_MODE_GBUFFER_ALBEDO,
         RENDER_MODE_GBUFFER_NORMAL_MAP,
         RENDER_MODE_VOXEL,
         RENDER_MODE_WIREFRAME,
+        RENDER_MODE_LAMP_LIGHT,
+        RENDER_MODE_POINT_LIGHT,
+        RENDER_MODE_DIRECT_LIGHT,
         RENDER_MODE_EFFECT
     };
 
@@ -81,7 +85,7 @@ private:
     int width = 0;
     int height = 0;
 
-    RENDER_MODE renderMode = RENDER_MODE_NORMAL;
+    RENDER_MODE renderMode = RENDER_MODE_ILLUMINATED;
 
     bool InitializeLog();
     
@@ -116,6 +120,7 @@ public:
 
     void SetPathManager(PathManager* pManager);
     PathManager* GetPathManager() const;
+
 
     bool ActivateScene(Scene* scene);
 

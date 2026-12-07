@@ -6,6 +6,8 @@
 #include "Engine.h"
 
 
+
+
 bool UIManager::Initialize(HWND hwnd, Engine *engine)
 {
     this->engine = engine;
@@ -40,7 +42,7 @@ void UIManager::BeginFrame()
 
 void UIManager::Render()
 {
-    ImGui::SetNextWindowSize(ImVec2(320.0f, 360.0f), ImGuiCond_Always);
+    ImGui::SetNextWindowSize(ImVec2(320.0f, 380.0f), ImGuiCond_Always);
 
     ImGui::Begin("Engine Settings");
     
@@ -68,13 +70,13 @@ void UIManager::Render()
     ImGui::Text("Visualization");
 
 
-    static int selectedMode = RENDER_MODE_NORMAL;
+    static int selectedMode = RENDER_MODE_ILLUMINATED;
 
-    if (ImGui::RadioButton("Illuminated", selectedMode == RENDER_MODE_NORMAL))
+    if (ImGui::RadioButton("Illuminated", selectedMode == RENDER_MODE_ILLUMINATED))
     {
-        selectedMode = RENDER_MODE_NORMAL;
+        selectedMode = RENDER_MODE_ILLUMINATED;
 
-        engine->SetRenderMode(RENDER_MODE_NORMAL);
+        engine->SetRenderMode(RENDER_MODE_ILLUMINATED);
     }
 
     if (ImGui::RadioButton("GBuffer - Albedo", selectedMode == RENDER_MODE_GBUFFER_ALBEDO))
@@ -112,6 +114,32 @@ void UIManager::Render()
 
         engine->SetRenderMode(RENDER_MODE_EFFECT);
     }
+
+
+    if (ImGui::RadioButton("Lamp", selectedMode == RENDER_MODE_LAMP_LIGHT))
+    {
+        selectedMode = RENDER_MODE_LAMP_LIGHT;
+
+        engine->SetRenderMode(RENDER_MODE_LAMP_LIGHT);
+    }
+
+
+
+    // ImGui::Checkbox("Lamp Light", &lampEnabled);
+
+    
+    // if (lampEnabled)
+    // {
+    //     selectedMode = RENDER_MODE_LAMP_LIGHT;
+
+    //     engine->SetRenderMode(RENDER_MODE_LAMP_LIGHT);
+    // }
+    // else
+    // {
+    //     selectedMode = RENDER_MODE_ILLUMINATED;
+
+    //     engine->SetRenderMode(RENDER_MODE_ILLUMINATED);
+    // }
 
 
     ImGui::Separator();

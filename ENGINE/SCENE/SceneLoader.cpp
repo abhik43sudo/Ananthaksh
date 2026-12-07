@@ -261,6 +261,27 @@ bool SceneLoader::LoadScene(const char* szFilename, Scene* scene)
     float pointB = 1.0f;
     float pointIntensity = 2.5f;
 
+    // Lamp Light
+    float lampX = 0.0f;
+    float lampY = 0.0f;
+    float lampZ = 0.0f;
+
+    float lampAmbientR = 0.0f;
+    float lampAmbientG = 0.0f;
+    float lampAmbientB = 0.0f;
+
+    float lampDiffuseR = 0.0f;
+    float lampDiffuseG = 0.0f;
+    float lampDiffuseB = 0.0f;
+
+    float lampSpecularR = 0.0f;
+    float lampSpecularG = 0.0f;
+    float lampSpecularB = 0.0f;
+
+    float lampConstant = 1.0f;
+    float lampLinear = 0.0f;
+    float lampQuadratic = 0.0f;
+
     int objectCount = -1;
     int currentObjectIndex = -1;
     int currentModelIndex = -1;
@@ -291,6 +312,7 @@ bool SceneLoader::LoadScene(const char* szFilename, Scene* scene)
         SECTION_CAMERA,
         SECTION_DIRECTIONAL_LIGHT,
         SECTION_POINT_LIGHT,
+        SECTION_LAMP_LIGHT,
         SECTION_OBJECT
     };
 
@@ -299,6 +321,7 @@ bool SceneLoader::LoadScene(const char* szFilename, Scene* scene)
     bool hasCamera = false;
     bool hasDirectionalLight = false;
     bool hasPointLight = false;
+    bool hasLampLight = false;
 
     unsigned int lineNumber = 0;
 
@@ -341,6 +364,14 @@ bool SceneLoader::LoadScene(const char* szFilename, Scene* scene)
             section = SECTION_POINT_LIGHT;
             hasPointLight = true;
             //  std::cout << "[SceneLoader] Line " << lineNumber << ": POINT_LIGHT section" << std::endl;
+            continue;
+        }
+
+        if (line == "LAMP_LIGHT")
+        {
+            section = SECTION_LAMP_LIGHT;
+            hasLampLight = true;
+            //  std::cout << "[SceneLoader] Line " << lineNumber << ": LAMP_LIGHT section" << std::endl;
             continue;
         }
 
@@ -544,6 +575,38 @@ bool SceneLoader::LoadScene(const char* szFilename, Scene* scene)
 
                 break;
 
+
+            case SECTION_LAMP_LIGHT:
+
+                if (line.rfind("POSITION ", 0) == 0)
+                {
+                    if (!ReadTriple(line, "POSITION", lampX, lampY, lampZ))
+                        return false;
+                }
+                else if (line.rfind("AMBIENT ", 0) == 0)
+                {
+                    if (!ReadTriple(line, "AMBIENT", lampAmbientR, lampAmbientG, lampAmbientB))
+                        return false;
+                }
+                else if (line.rfind("DIFFUSE ", 0) == 0)
+                {
+                    if (!ReadTriple(line, "DIFFUSE", lampDiffuseR, lampDiffuseG, lampDiffuseB))
+                        return false;
+                }
+                else if (line.rfind("SPECULAR ", 0) == 0)
+                {
+                    if (!ReadTriple(line, "SPECULAR", lampSpecularR, lampSpecularG, lampSpecularB))
+                        return false;
+                }
+                else if (line.rfind("ATTENUATION ", 0) == 0)
+                {
+                    if (!ReadTriple(line, "ATTENUATION", lampConstant, lampLinear, lampQuadratic))
+                        return false;
+                }
+
+                break;
+
+
             case SECTION_OBJECT:
 
                 if (line.compare(0, 2, "M ") == 0)
@@ -682,6 +745,21 @@ bool SceneLoader::LoadScene(const char* szFilename, Scene* scene)
             Color(pointR, pointG, pointB),
             pointIntensity);
     }
+
+
+    if (hasLampLight)
+    {
+        //  std::cout << "[SceneLoader] Applying point light settings" << std::endl;
+        scene->SetLampLightSettings(
+            Vector3D(lampX, lampY, lampZ),
+            Vector3D(lampAmbientR, lampAmbientG, lampAmbientB),
+            Vector3D(lampDiffuseR, lampDiffuseG, lampDiffuseB),
+            Vector3D(lampSpecularR, lampSpecularG, lampSpecularB),
+            lampConstant,
+            lampLinear,
+            lampQuadratic);
+    }
+
 
     //  std::cout << "[SceneLoader] LoadScene SUCCESS. Loaded objects: " << scene->GetObjectCount() << std::endl;
 

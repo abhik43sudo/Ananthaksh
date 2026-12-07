@@ -186,6 +186,8 @@ Copy both files into:
 ENGINE/AUDIO/
 ```
 
+Update the path in `build.bat`.
+
 The `SDKwavefile.cpp` source includes `DXUT.h`. The supplied `build.bat` therefore also requires the DXUT11 Core directory to be available.
 
 By default, `build.bat` expects the DXUT11 Core directory at:

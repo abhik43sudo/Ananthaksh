@@ -80,6 +80,7 @@ bool Physics::Initialize()
 
     dynamicsWorld->setGravity(btVector3(0.0f, -9.81f, 0.0f));
 
+    dynamicsWorld->getSolverInfo().m_restitutionVelocityThreshold = 0.0f;
 
     if (!CreatePhysicsConstantBuffer())
     {
@@ -88,10 +89,7 @@ bool Physics::Initialize()
         return false;
     }
 
-    
-
     return true;
-
 }
 
 
@@ -109,7 +107,7 @@ void Physics::Update(float deltaTime)
 
     // Update Bullet physics simulation.
 
-    dynamicsWorld->stepSimulation(deltaTime, 10);
+    dynamicsWorld->stepSimulation(deltaTime, 10, 1.0f / 120.0f);
 
     // Detect cube-grid collision.
 
@@ -362,6 +360,8 @@ bool Physics::CreateStaticMesh(SceneObject* object)
 
     body->setRestitution(1.5f);
 
+    // body->setFriction(0.3f);
+
     dynamicsWorld->addRigidBody(body);
     
     collisionShapes.push_back(shape);
@@ -437,6 +437,10 @@ bool Physics::CreateDynamicMesh(SceneObject* object, float mass)
     body->setUserPointer((void *)"CUBE");
 
     body->setRestitution(0.5f);
+
+    // body->setFriction(0.1f);
+
+    // body->setDamping(0.0f, 0.0f);
 
     body->setActivationState(DISABLE_DEACTIVATION);
 
@@ -540,31 +544,6 @@ btTriangleMesh* Physics::CreateTriangleMesh(SceneObject* object)
         }
     }
 
-    // for (unsigned int i = 0; i < triangles.size(); i++)
-    // {
-    //     const Triangle& triangle = triangles[i];
-
-    //     unsigned int i0 = triangle.vIndices[0];
-    //     unsigned int i1 = triangle.vIndices[1];
-    //     unsigned int i2 = triangle.vIndices[2];
-
-    //     // if (i0 >= vertices.size() ||
-    //     //     i1 >= vertices.size() ||
-    //     //     i2 >= vertices.size())
-    //     // {
-    //     //     delete triangleMesh;
-    //     //     return nullptr;
-    //     // }
-
-    //     const Vertex& v0 = vertices[i0];
-    //     const Vertex& v1 = vertices[i1];
-    //     const Vertex& v2 = vertices[i2];
-
-
-    //     triangleMesh->addTriangle( btVector3(v0.x, v0.y, v0.z),
-    //                                btVector3(v1.x, v1.y, v1.z),
-    //                                btVector3(v2.x, v2.y, v2.z) );
-    // }
 
     triangleMeshes.push_back(triangleMesh);
  

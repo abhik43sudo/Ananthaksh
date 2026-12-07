@@ -39,29 +39,21 @@ class GodRays
 private:
 
     Renderer *renderer = nullptr;
-
     RenderTarget *occlusionRenderTarget = nullptr;
-
     RenderTarget *radialBlurRenderTarget = nullptr; 
-
     bool PrepareRadialBlurRenderTarget(int width, int height);
-
     ID3D11Buffer* radialBlurConstantBuffer = nullptr;
 
 public:
 
     bool SetRenderer(Renderer* renderer);
-
     void GenerateOcclusionMask();
     void RenderRadialBlur();
-
     Texture* GetGodRaysTexture();
-
     void Resize(int width, int height);
-    bool PreparePipeline_GodRays(int width, int height);
+    bool PreparePipeline(int width, int height);
     void Deallocate();
     void DeallocateRenderTarget(RenderTarget*& renderTarget);
-
     void UpdateRadialBlurConstantBuffer();
 
     Texture* GetOcclusionTexture();

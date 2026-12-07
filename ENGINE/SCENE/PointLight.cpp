@@ -39,24 +39,24 @@ void PointLight::UpdatePointLightUniformBuffer()
 	{
 		D3D11_MAPPED_SUBRESOURCE MappedResource;
 
-		if (DeviceContext->Map(uniformBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &MappedResource) != S_OK)
+		if (DeviceContext->Map(constantBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &MappedResource) != S_OK)
 		{
 			throw std::runtime_error("Failed to map point light buffer");
 		}
 
-		POINT_LIGHT_CBUFFER *constantBuffer = (POINT_LIGHT_CBUFFER *)MappedResource.pData;
-		constantBuffer->lightPosition  		= lightPosition;
-		constantBuffer->radius              = lightRadius;
-		constantBuffer->color.x             = lightColor.r;
-		constantBuffer->color.y             = lightColor.g;
-		constantBuffer->color.z             = lightColor.b;
-		constantBuffer->color.w             = lightColor.a;
-		constantBuffer->worldMatrix         = lightWorldMatrix;
-		constantBuffer->multiplier          = lightMultiplier;
-		constantBuffer->invShadowMapSize.x  = 1.0f / (float)POINT_LIGHT_SHADOW_MAP_RES;
-		constantBuffer->invShadowMapSize.y  = 1.0f / (float)POINT_LIGHT_SHADOW_MAP_RES;
+		POINT_LIGHT_CBUFFER *pointLightConstantBuffer = (POINT_LIGHT_CBUFFER *)MappedResource.pData;
+		pointLightConstantBuffer->lightPosition  		= lightPosition;
+		pointLightConstantBuffer->radius              	= lightRadius;
+		pointLightConstantBuffer->color.x             	= lightColor.r;
+		pointLightConstantBuffer->color.y             	= lightColor.g;
+		pointLightConstantBuffer->color.z             	= lightColor.b;
+		pointLightConstantBuffer->color.w             	= lightColor.a;
+		pointLightConstantBuffer->worldMatrix         	= lightWorldMatrix;
+		pointLightConstantBuffer->multiplier          	= lightMultiplier;
+		pointLightConstantBuffer->invShadowMapSize.x  	= 1.0f / (float)POINT_LIGHT_SHADOW_MAP_RES;
+		pointLightConstantBuffer->invShadowMapSize.y  	= 1.0f / (float)POINT_LIGHT_SHADOW_MAP_RES;
 
-		DeviceContext->Unmap(uniformBuffer, 0);
+		DeviceContext->Unmap(constantBuffer, 0);
 	}
 	catch(const std::exception& e)
 	{
@@ -123,7 +123,7 @@ bool PointLight::PreparePipeline(const Vector3D &position, float radius, const C
 			bd.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
 			bd.ByteWidth = sizeof(POINT_LIGHT_CBUFFER);
 			bd.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
-			if (Device->CreateBuffer(&bd, nullptr, &uniformBuffer) != S_OK)
+			if (Device->CreateBuffer(&bd, nullptr, &constantBuffer) != S_OK)
 			{
 				throw std::runtime_error(std::string("Create Buffer Point Light"));
 			}
@@ -197,18 +197,18 @@ bool PointLight::PreparePipeline(const Vector3D &position, float radius, const C
 				throw std::runtime_error("CreateDepthStencilState No Depth Test failed");
 			}
 
-        D3D11_BLEND_DESC blendStateDesc;
-        ZeroMemory(&blendStateDesc,sizeof(D3D11_BLEND_DESC));
-        blendStateDesc.AlphaToCoverageEnable                    = FALSE;
-        blendStateDesc.IndependentBlendEnable                   = FALSE;
-        blendStateDesc.RenderTarget[0].BlendEnable              = true;
-        blendStateDesc.RenderTarget[0].SrcBlend                 = D3D11_BLEND_ONE;
-        blendStateDesc.RenderTarget[0].DestBlend                = D3D11_BLEND_ONE;
-        blendStateDesc.RenderTarget[0].BlendOp                  = D3D11_BLEND_OP_ADD;
-        blendStateDesc.RenderTarget[0].SrcBlendAlpha            = D3D11_BLEND_ONE;
-        blendStateDesc.RenderTarget[0].DestBlendAlpha           = D3D11_BLEND_ONE;
-        blendStateDesc.RenderTarget[0].BlendOpAlpha             = D3D11_BLEND_OP_ADD;
-        blendStateDesc.RenderTarget[0].RenderTargetWriteMask    = D3D11_COLOR_WRITE_ENABLE_ALL;
+			D3D11_BLEND_DESC blendStateDesc;
+			ZeroMemory(&blendStateDesc,sizeof(D3D11_BLEND_DESC));
+			blendStateDesc.AlphaToCoverageEnable                    = FALSE;
+			blendStateDesc.IndependentBlendEnable                   = FALSE;
+			blendStateDesc.RenderTarget[0].BlendEnable              = true;
+			blendStateDesc.RenderTarget[0].SrcBlend                 = D3D11_BLEND_ONE;
+			blendStateDesc.RenderTarget[0].DestBlend                = D3D11_BLEND_ONE;
+			blendStateDesc.RenderTarget[0].BlendOp                  = D3D11_BLEND_OP_ADD;
+			blendStateDesc.RenderTarget[0].SrcBlendAlpha            = D3D11_BLEND_ONE;
+			blendStateDesc.RenderTarget[0].DestBlendAlpha           = D3D11_BLEND_ONE;
+			blendStateDesc.RenderTarget[0].BlendOpAlpha             = D3D11_BLEND_OP_ADD;
+			blendStateDesc.RenderTarget[0].RenderTargetWriteMask    = D3D11_COLOR_WRITE_ENABLE_ALL;
 			if (Device->CreateBlendState(&blendStateDesc, &blendState) != S_OK)
 			{
 				throw std::runtime_error("CreateBlendState  failed");
@@ -263,7 +263,7 @@ bool PointLight::GetCameraInVolume() const
 
 ID3D11Buffer *PointLight::GetUniformBuffer() const
 {
-    return uniformBuffer;
+    return constantBuffer;
 }
 
 ID3D11RasterizerState *PointLight::GetRasterizerStateBackCull() const
@@ -301,10 +301,10 @@ void PointLight::Deallocate()
 
 	sphere.Deallocate();
 
-    if (uniformBuffer)
+    if (constantBuffer)
     {
-        uniformBuffer->Release();
-        uniformBuffer = nullptr;
+        constantBuffer->Release();
+        constantBuffer = nullptr;
     }
 
     if (rasterizerState_BackCull)

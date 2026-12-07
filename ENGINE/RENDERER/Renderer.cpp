@@ -64,11 +64,13 @@ bool Renderer::Prepare(void)
     pointLightShadowmap.PreparePipeline();
 
 
+
+
     // God Rays
 
     godRays.SetRenderer(this);
 
-    godRays.PreparePipeline_GodRays(windowWidth, windowHeight);
+    godRays.PreparePipeline(windowWidth, windowHeight);
 
 
 	// Voxel
@@ -201,7 +203,7 @@ void Renderer::Render(void)
     }
 
 
-    // Normal Rendering Pipeline
+    // Illumination Rendering Pipeline
 
 
     // Point Light
@@ -211,6 +213,14 @@ void Renderer::Render(void)
     pointLightShadowmap.RenderPointLightShadowMaps();
 
     pointLightShadowmap.RenderWithPointLight();
+
+    
+
+    // Lamp Light
+
+    activeScene->GetLampLight()->UpdateLampLightConstantBuffer();
+
+    activeScene->GetLampLight()->RenderLampLight();
 
 
     // Voxel
@@ -231,6 +241,7 @@ void Renderer::Render(void)
     activeScene->GetDirectionalLight()->RenderWithDirLight();
 
 
+
     // God Rays
 
     godRays.GenerateOcclusionMask();
@@ -243,6 +254,7 @@ void Renderer::Render(void)
     gridIllum.IlluminateFineGridPointLight();
 
     gridIllum.IlluminateCoarseGridPointLight();
+
 
     gridIllum.IlluminateFineGridDirLight();
 
@@ -272,11 +284,21 @@ void Renderer::Render(void)
         Texture* godRaysTexture = godRays.GetGodRaysTexture();
 
         finalProcessor.RenderPostProcess(colorTexture, godRaysTexture);
+
+        return;
     }
-    else
+    
+    if (renderMode == RENDER_MODE_LAMP_LIGHT)
     {
-        finalProcessor.RenderPostProcess(colorTexture);
+        Texture* lampLightTexture = activeScene->GetLampLight()->GetLampLightTexture();
+
+        finalProcessor.RenderPostProcess(colorTexture, lampLightTexture);
+
+        return;
     }
+
+    finalProcessor.RenderPostProcess(colorTexture);
+
 }
 
 

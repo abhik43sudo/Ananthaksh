@@ -386,6 +386,39 @@ bool ShaderManager::CreatePointLightShader(ShaderProgram& program)
     );
 }
 
+bool ShaderManager::CreateLampLightShader(ShaderProgram& program)
+{
+    if (!renderer)
+    {
+        return false;
+    }
+
+    PathManager* pathManager = renderer->GetPathManager();
+
+    if (!pathManager)
+    {
+        return false;
+    }
+
+    static D3D11_INPUT_ELEMENT_DESC layout[] =
+    {
+        INPUT_POSITION,
+        INPUT_TEXCOORD,
+        INPUT_NORMAL,
+        INPUT_TANGENT
+    };
+
+    return CreateShaderProgram(
+        program,
+        pathManager->GetPath("SHADERS", "pointlight/lampLight.vsh"),
+        pathManager->GetPath("SHADERS", "pointlight/lampLight.fsh"),
+        std::string(),
+        std::string(),
+        layout,
+        ARRAYSIZE(layout)
+    );
+}
+
 bool ShaderManager::CreatePointLightShadowMapShader(ShaderProgram& program)
 {
     if (!renderer)
@@ -590,6 +623,53 @@ bool ShaderManager::CreatePointLightGridIllumShader(ShaderProgram& program, Shad
         layout,
         ARRAYSIZE(layout)
     );
+}
+
+bool ShaderManager::CreateLampLightGridIllumShader(ShaderProgram& program, ShaderType type)
+{
+    if (!renderer)
+    {
+        return false;
+    }
+
+    PathManager* pathManager = renderer->GetPathManager();
+
+    if (!pathManager)
+    {
+        return false;
+    }
+
+    static D3D11_INPUT_ELEMENT_DESC layout[] =
+    {
+        INPUT_POSITION,
+        INPUT_TEXCOORD,
+        INPUT_NORMAL,
+        INPUT_TANGENT
+    };
+
+    std::string vertexShaderFile;
+    std::string geometryShaderFile;
+    std::string pixelShaderFile;
+
+    if (type      ==  LAMP_LIGHT_FINE_GRID_ILLUM_SHADER)
+    {
+        vertexShaderFile    = pathManager->GetPath("SHADERS", "gridillum/grid.vsh");
+        geometryShaderFile  = pathManager->GetPath("SHADERS", "gridillum/grid.gsh");
+        pixelShaderFile     = pathManager->GetPath("SHADERS", "gridillum/lampLightGrid_FineGrid.fsh");
+    }
+    else if (type  == LAMP_LIGHT_COARSE_GRID_ILLUM_SHADER)
+    {
+        vertexShaderFile    = pathManager->GetPath("SHADERS", "gridillum/grid.vsh");
+        geometryShaderFile  = pathManager->GetPath("SHADERS", "gridillum/grid.gsh");
+        pixelShaderFile     = pathManager->GetPath("SHADERS", "gridillum/lampLightGrid_CoarseGrid.fsh");
+    }
+    else
+    {
+        return false;
+    }
+
+    return CreateShaderProgram(program, vertexShaderFile, pixelShaderFile, geometryShaderFile, std::string(), layout, ARRAYSIZE(layout));
+    
 }
 
 bool ShaderManager::CreateLightPropagateShader(ShaderProgram& program, ShaderType type)
@@ -872,6 +952,13 @@ bool ShaderManager::Initialize()
         return false;
     }
 
+    if (!CreateLampLightShader(shaderPrograms[LAMP_LIGHT_SHADER]))
+    {
+        Deallocate();
+
+        return false;
+    }
+
     if (!CreatePointLightShadowMapShader(shaderPrograms[POINT_LIGHT_SHADOWMAP_SHADER]))
     {
         Deallocate();
@@ -916,6 +1003,20 @@ bool ShaderManager::Initialize()
     }
 
     if (!CreatePointLightGridIllumShader(shaderPrograms[POINT_LIGHT_COARSE_GRID_ILLUM_SHADER], POINT_LIGHT_COARSE_GRID_ILLUM_SHADER))
+    {
+        Deallocate();
+
+        return false;
+    }
+
+    if (!CreateLampLightGridIllumShader(shaderPrograms[LAMP_LIGHT_FINE_GRID_ILLUM_SHADER], LAMP_LIGHT_FINE_GRID_ILLUM_SHADER))
+    {
+        Deallocate();
+
+        return false;
+    }
+
+    if (!CreateLampLightGridIllumShader(shaderPrograms[LAMP_LIGHT_COARSE_GRID_ILLUM_SHADER], LAMP_LIGHT_COARSE_GRID_ILLUM_SHADER))
     {
         Deallocate();
 

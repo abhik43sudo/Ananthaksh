@@ -50,11 +50,13 @@ private:
     bool CreateGBufferShader(ShaderProgram& program);
     bool CreateVoxelShader(ShaderProgram& program, ShaderType type);
     bool CreatePointLightShader(ShaderProgram& program);
+    bool CreateLampLightShader(ShaderProgram& program);
     bool CreatePointLightShadowMapShader(ShaderProgram& program);
     bool CreateDirectLightShader(ShaderProgram& program);
     bool CreateDirectLightShadowMapShader(ShaderProgram& program);
     bool CreateDirLightGridIllumShader(ShaderProgram& program, ShaderType type);
     bool CreatePointLightGridIllumShader(ShaderProgram& program, ShaderType type);
+    bool CreateLampLightGridIllumShader(ShaderProgram& program, ShaderType type);
     bool CreateLightPropagateShader(ShaderProgram& program, ShaderType type);
     bool CreateGlobalIllumShader(ShaderProgram& program);
     bool CreateGlobalIllumGridClearShader(ShaderProgram& program);

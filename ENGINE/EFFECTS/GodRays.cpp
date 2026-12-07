@@ -33,7 +33,7 @@ bool GodRays::SetRenderer(Renderer* renderer)
 }
 
 
-bool GodRays::PreparePipeline_GodRays(int width, int height)
+bool GodRays::PreparePipeline(int width, int height)
 {
     if (width <= 0 || height <= 0)
         return false;
@@ -440,88 +440,30 @@ void GodRays::UpdateRadialBlurConstantBuffer()
     DeviceContext->Unmap(radialBlurConstantBuffer, 0);
 }
 
-// void GodRays::UpdateRadialBlurConstantBuffer()
-// {
-//     if (!radialBlurConstantBuffer || !renderer)
-//         return;
-
-//     Scene* scene = renderer->GetScene();
-
-//     if (!scene)
-//         return;
-
-//     Camera* camera = scene->GetCamera();
-//     DirectionalLight* directionalLight = scene->GetDirectionalLight();
-
-//     if (!camera || !directionalLight)
-//         return;
-
-//     // Directional light direction
-//     Vector3D lightDirection =
-//         *directionalLight->GetLightDirection();
-
-//     // Position a point along the apparent light-source direction
-//     Vector3D lightWorldPosition =
-//         camera->GetPosition() -
-//         lightDirection * camera->GetFarClipDistance();
-
-//     // Project world position into camera NDC
-//     Vector3D lightNDC =
-//         camera->GetViewProjectionMatrix() * lightWorldPosition;
-
-//     // Convert NDC to screen UV
-//     float lightX = lightNDC.x * 0.5f + 0.5f;
-//     float lightY = 0.5f - lightNDC.y * 0.5f;
-
-//     D3D11_MAPPED_SUBRESOURCE mappedResource = {};
-
-//     if (DeviceContext->Map(
-//         radialBlurConstantBuffer,
-//         0,
-//         D3D11_MAP_WRITE_DISCARD,
-//         0,
-//         &mappedResource) != S_OK)
-//     {
-//         return;
-//     }
-
-//     RADIAL_BLUR_CBUFFER* buffer =
-//         (RADIAL_BLUR_CBUFFER*)mappedResource.pData;
-
-//     buffer->lightPosition[0] = lightX;
-//     buffer->lightPosition[1] = lightY;
-
-//     buffer->exposure = 0.05f;
-//     buffer->decay = 0.95f;
-//     buffer->density = 0.8f;
-//     buffer->weight = 0.4f;
-//     buffer->numSamples = 64;
-//     buffer->padding = 0.0f;
-
-//     DeviceContext->Unmap(radialBlurConstantBuffer, 0);
-// }
 
 void GodRays::RenderRadialBlur()
 {
-    // if (!renderer ||
-    //     !occlusionRenderTarget ||
-    //     !radialBlurRenderTarget)
-    //     return;
+    if (!renderer ||
+        !occlusionRenderTarget ||
+        !radialBlurRenderTarget)
+        return;
 
     Texture* occlusionTexture = &occlusionRenderTarget->frameBufferTextures[0];
 
-    // if (!occlusionTexture->shaderResourceView || !occlusionTexture->sampler)
-    //     return;
 
     ShaderManager* shaderManager = renderer->GetShaderManager();
 
     if (!shaderManager)
+    {
         return;
+    }
 
     ShaderProgram* shader = shaderManager->Get(GOD_RAYS_RADIAL_BLUR_SHADER);
 
-    // if (!shader)
-    //     return;
+    if (!shader)
+    {
+        return;
+    }
 
     // Render target
 
@@ -568,7 +510,10 @@ void GodRays::RenderRadialBlur()
     Scene* scene = renderer->GetScene();
 
     if (!scene || !scene->GetCamera())
+    {
         return;
+    }
+
 
     ID3D11Buffer* cameraBuffer = scene->GetCamera()->GetConstantBuffer();
 
@@ -600,31 +545,23 @@ Texture* GodRays::GetOcclusionTexture()
     return &occlusionRenderTarget->frameBufferTextures[0];
 }
 
-// Texture* GodRays::GetGodRaysTexture()
-// {
-//     if (!occlusionRenderTarget)
-//         return nullptr;
-
-//     if (!occlusionRenderTarget->frameBufferTextures)
-//         return nullptr;
-
-//     if (occlusionRenderTarget->numColorBuffers < 1)
-//         return nullptr;
-
-//     return &occlusionRenderTarget->frameBufferTextures[0];
-// }
-
 
 Texture* GodRays::GetGodRaysTexture()
 {
     if (!radialBlurRenderTarget)
+    {
         return nullptr;
+    }
 
     if (!radialBlurRenderTarget->frameBufferTextures)
+    {
         return nullptr;
+    }
 
     if (radialBlurRenderTarget->numColorBuffers < 1)
+    {
         return nullptr;
+    }
 
     return &radialBlurRenderTarget->frameBufferTextures[0];
 }

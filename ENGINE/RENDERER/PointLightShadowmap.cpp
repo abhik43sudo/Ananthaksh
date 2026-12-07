@@ -420,6 +420,8 @@ void PointLightShadowmap::PrepareStates(void)
     {
         throw std::runtime_error("Failed to create shadow map vis blend state");
     }
+
+
 }
 
 bool PointLightShadowmap::PreparePipeline()
@@ -616,6 +618,8 @@ void PointLightShadowmap::RenderSceneObjectsWithMaterials(Scene* scene)
     }
 }
 
+
+
 void PointLightShadowmap::RenderPointLightShadowMaps(void)
 {
     // code
@@ -723,6 +727,7 @@ void PointLightShadowmap::RenderWithPointLight(void)
     DeviceContext->VSSetConstantBuffers(0, 1, &cameraBuffer);
     DeviceContext->PSSetConstantBuffers(0, 1, &cameraBuffer);
 
+
     ID3D11Buffer *lightBuffer = pointLight->GetUniformBuffer();
 
     DeviceContext->VSSetConstantBuffers(1, 1, &lightBuffer);
@@ -738,6 +743,8 @@ void PointLightShadowmap::RenderWithPointLight(void)
     DeviceContext->GSSetShaderResources(0, 16, nullSRV);
     DeviceContext->PSSetShaderResources(0, 16, nullSRV);
 }
+
+
 
 Matrix4x4 *PointLightShadowmap::GetShadowMapViewProjMatrix()
 {

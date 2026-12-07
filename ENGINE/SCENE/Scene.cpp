@@ -78,16 +78,26 @@ bool Scene::PrepareActiveScene(Renderer* renderer, MeshLoader* meshLoader, MeshR
     pointLight.PreparePipeline(pointLightPosition, pointLightRange, pointLightColor, pointLightIntensity);
 
 
+    // Lamp Light
+
+    lampLight.SetRenderer(renderer);
+
+    lampLight.PreparePipeline(windowWidth, windowHeight);
+    
+    lampLight.PrepareLampLight(
+        lampLightPosition,          // Position
+        lampLightAmbient,           // Ambient
+        lampLightDiffuse,           // Diffuse
+        lampLightSpecular,          // Specular
+        lampLightConstant,          // Constant attenuation
+        lampLightLinear,            // Linear attenuation
+        lampLightQuadratic          // Quadratic attenuation
+    );
+
 
     // Physics
 
     physics.Initialize();
-
-    // physics.CreateStaticMesh(this->GetObject(0));
-
-    // physics.CreateDynamicMesh(this->GetObject(1), 1.0f);
-
-    // physics.CreateStaticMesh(this->GetObject(2));
 
     for (unsigned int i = 0; i < GetObjectCount(); ++i)
     {
@@ -295,6 +305,8 @@ void Scene::RenderSceneObjects(void)
     }
 }
 
+
+
 void Scene::SetCameraSettings(float fov, float nearPlane, float farPlane)
 {
     cameraFOV = fov;
@@ -319,6 +331,24 @@ void Scene::SetPointLightSettings(const Vector3D& position, float range, const C
     pointLightIntensity = intensity;
 }
 
+void Scene::SetLampLightSettings(
+    const Vector3D& position,
+    const Vector3D& ambient,
+    const Vector3D& diffuse,
+    const Vector3D& specular,
+    float constant,
+    float linear,
+    float quadratic)
+{
+    lampLightPosition = position;
+    lampLightAmbient = ambient;
+    lampLightDiffuse = diffuse;
+    lampLightSpecular = specular;
+
+    lampLightConstant = constant;
+    lampLightLinear = linear;
+    lampLightQuadratic = quadratic;
+}
 
 SceneObject* Scene::GetObject(unsigned int index)
 {
@@ -340,6 +370,12 @@ unsigned int Scene::GetObjectCount() const
 Camera* Scene::GetCamera()
 {
     return &camera;
+}
+
+
+LampLight* Scene::GetLampLight()
+{
+    return &lampLight;
 }
 
 
@@ -394,6 +430,8 @@ void Scene::Deallocate()
 
     pointLight.Deallocate();
     
+    lampLight.Deallocate();
+
     directionalLight.Deallocate();
 
     audio.Cleanup_Audio();

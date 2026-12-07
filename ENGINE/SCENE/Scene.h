@@ -27,6 +27,8 @@
 #include "DirectionalLight.h"
 #include "Physics.h"
 #include "Audio.h"
+#include "LampLight.h"
+#include <vector>
 
 class Renderer;
 class MeshRenderer;
@@ -52,12 +54,23 @@ private:
     Color pointLightColor = Color(1.0f, 1.0f, 1.0f);
     float pointLightIntensity = 2.5f;
 
+    // Lamp Light Settings
+    Vector3D lampLightPosition = Vector3D(0.0f, 0.0f, 0.0f);
+    Vector3D lampLightAmbient = Vector3D(0.0f, 0.0f, 0.0f);
+    Vector3D lampLightDiffuse = Vector3D(0.0f, 0.0f, 0.0f);
+    Vector3D lampLightSpecular = Vector3D(0.0f, 0.0f, 0.0f);
+
+    float lampLightConstant = 1.0f;
+    float lampLightLinear = 0.0f;
+    float lampLightQuadratic = 0.0f;
+
     // Runtime scene components.
     Camera camera;
     PointLight pointLight;
     DirectionalLight directionalLight;
     Physics physics;
     Audio audio;
+    LampLight lampLight;
 
     void RenderSceneObjects(void);
 
@@ -79,11 +92,17 @@ public:
 
     void SetPointLightSettings(const Vector3D& position, float range, const Color& color, float intensity);
 
+    void SetLampLightSettings(const Vector3D& position, const Vector3D& ambient, const Vector3D& diffuse, const Vector3D& specular,
+                              float constant, float linear, float quadratic);
     Camera* GetCamera();
 
     PointLight* GetPointLight();
 
+    LampLight* GetLampLight();
+
     DirectionalLight* GetDirectionalLight();
+
+
 
     void Resize(unsigned int width, unsigned int height);
 
@@ -94,6 +113,7 @@ public:
     Audio* GetAudio();
 
     void RenderMeshOnly(Renderer* renderer);
+
 
     void Deallocate();
 };

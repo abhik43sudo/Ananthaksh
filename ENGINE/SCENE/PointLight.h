@@ -51,7 +51,7 @@ private:
     float lightMultiplier;
     bool cameraInVolume;
 
-    ID3D11Buffer *uniformBuffer;
+    ID3D11Buffer *constantBuffer;
     ID3D11RasterizerState *rasterizerState_BackCull;
     ID3D11RasterizerState *rasterizerState_FrontCull;
     ID3D11DepthStencilState *depthStencilState_NoDepthWrite;

@@ -502,6 +502,7 @@ void GridIllum::IlluminateCoarseGridPointLight(void)
 }
 
 
+
 void GridIllum::IlluminateFineGridDirLight(void)
 {
 	// code

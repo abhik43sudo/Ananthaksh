@@ -109,7 +109,7 @@ void InputManager::HandleInput(Camera* camera, int windowWidth, int windowHeight
 
     Vector3D cameraPosition = camera->GetPosition();
 
-    cameraPosition += velocity.GetNormalized() * 0.05f;
+    cameraPosition += velocity.GetNormalized() * 0.5f;
 
 
     // Update Camera

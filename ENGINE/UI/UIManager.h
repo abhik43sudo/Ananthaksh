@@ -14,6 +14,8 @@ class UIManager
 
         int selectedScene = 0;
 
+        bool lampEnabled = false; // Default OFF
+
     public:
 
         bool Initialize(HWND hwnd, Engine *engine);

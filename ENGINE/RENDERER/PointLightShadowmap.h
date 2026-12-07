@@ -45,6 +45,8 @@ private:
     ID3D11RasterizerState *rasterizerState = nullptr;
     ID3D11DepthStencilState *depthStencilState = nullptr;
     ID3D11BlendState *blendState = nullptr;
+
+
     ID3D11VertexShader *pointLightShadowMapVis_VertexShader = nullptr;
     ID3D11PixelShader *pointLightShadowMapVis_PixelShader = nullptr;
     ID3D11SamplerState *pointClampSampler = nullptr;
@@ -66,6 +68,8 @@ private:
 
     void RenderSceneObjectsWithMaterials(Scene* scene);
 
+    void RenderSceneObjectsWithMaterials2(Scene* scene);
+
     void RenderSceneObjects(Scene* scene);
 
 public:
@@ -81,6 +85,7 @@ public:
     void VisualizePointLightShadowMap();
     void RenderPointLightShadowMaps(void);
     void RenderWithPointLight(void);
+    void RenderWithLampLight(void);
 
     void SetRenderer(Renderer* renderer);
 
