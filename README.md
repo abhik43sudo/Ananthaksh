@@ -302,8 +302,7 @@ The knowledge, learning, and experiences gained through these institutions have 
 ## AI Assistance
 
 ChatGPT was used to assist with generating repetitive code segments.
-The design, implementation approach, technical decisions, integration,
-and validation of the project were carried out by me.
+The design, implementation approach, technical decisions, integration, and validation of the project were carried out by me, drawing on my years of study and development experience in computer graphics.
 
 ## Credits
 
