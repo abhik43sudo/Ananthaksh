@@ -652,40 +652,6 @@ void Voxel::FillVoxelFineGrid()
 		RenderSceneObjects(scene);
 
 
-		// 	for (unsigned int g = 0; g < sceneMesh->pGroups.size(); g++)
-		// 	{
-		// 		Group currentGroup = sceneMesh->pGroups.at(g);
-				
-		// 		Materials currentMaterial = sceneMesh->pMaterials.at(0);
-
-		// 		for (unsigned int j = 0; j < currentGroup.subGroup.size(); j++)
-		// 		{
-		// 			if (currentGroup.subGroup.at(j).materialIndex < sceneMesh->pMaterials.size())
-		// 			{
-		// 				currentMaterial = sceneMesh->pMaterials.at(currentGroup.subGroup.at(j).materialIndex);
-		// 			}
-
-		// 			if (currentMaterial.has_map_Kd)
-		// 			{
-		// 				DeviceContext->VSSetShaderResources(COLOR_TEX_BP, 1, &sceneMesh->pTextures.at(currentMaterial.index_map_Kd)->shaderResourceView);
-
-		// 				DeviceContext->PSSetShaderResources(COLOR_TEX_BP, 1, &sceneMesh->pTextures.at(currentMaterial.index_map_Kd)->shaderResourceView);
-
-		// 				DeviceContext->VSSetSamplers(COLOR_TEX_BP, 1, &sceneMesh->pTextures.at(currentMaterial.index_map_Kd)->sampler->sampler);
-
-		// 				DeviceContext->PSSetSamplers(COLOR_TEX_BP, 1, &sceneMesh->pTextures.at(currentMaterial.index_map_Kd)->sampler->sampler);
-		// 			}
-
-		// 			DeviceContext->IASetPrimitiveTopology((D3D11_PRIMITIVE_TOPOLOGY)TRIANGLES_PRIMITIVE);
-
-		// 			UINT indexCount = currentGroup.subGroup.at(j).triangles.size() * 3;
-		// 			UINT startIndexLocation = currentGroup.subGroup.at(j).stride * 3;
-
-		// 			DeviceContext->DrawIndexed(indexCount, startIndexLocation, 0);
-		// 		}
-		// 	}
-		// }
-
 		// unbind resources
 
         ID3D11ShaderResourceView* nullSRV[16] = {};
