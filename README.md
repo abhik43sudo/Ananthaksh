@@ -337,13 +337,13 @@ A technical reference for learning and implementing DirectX 11 graphics programm
 
 ### Global Illumination
 
-**Book - GPU Pro 4 — Rasterized Voxel-Based Dynamic Global Illumination**
+**Book - GPU Pro 4 : "Rasterized Voxel-Based Dynamic Global Illumination"**
 
 Reference for the rasterized voxel-based dynamic global illumination technique implemented in Ananthaksh.
 
 ### Shadow Techniques
 
-**Book - GPU Pro 6 — Tile-Based Omnidirectional Shadows**
+**Book - GPU Pro 6 : "Tile-Based Omnidirectional Shadows"**
 
 Used as a technical reference for understanding tile-based omnidirectional shadow techniques and informing the point-light shadow implementation in Ananthaksh.
 
