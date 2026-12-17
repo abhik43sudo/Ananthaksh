@@ -381,7 +381,8 @@ The knowledge, learning, and experiences gained through these institutions have 
 
 ## AI Assistance
 
-ChatGPT was used as an AI assistance tool during the development of Ananthaksh.
+ChatGPT was used to assist with generating repetitive code segments.
+The design, implementation approach, technical decisions, integration, and validation of the project were carried out by me, drawing on my years of study and development experience in computer graphics.
 
 ## Credits
 
@@ -406,19 +407,19 @@ The following books and technical publications were important references during 
 
 ### DirectX 11 Programming
 
-**Introduction to 3D Game Programming with DirectX 11**
+**Book - Introduction to 3D Game Programming with DirectX 11 by Frank Luna**
 
 A technical reference for learning and implementing DirectX 11 graphics programming concepts.
 
 ### Global Illumination
 
-**GPU Pro 4 — Rasterized Voxel-Based Dynamic Global Illumination**
+**Book - GPU Pro 4 : "Rasterized Voxel-Based Dynamic Global Illumination"**
 
 Reference for the rasterized voxel-based dynamic global illumination technique implemented in Ananthaksh.
 
 ### Shadow Techniques
 
-**GPU Pro 6 — Tile-Based Omnidirectional Shadows**
+**Book - GPU Pro 6 : "Tile-Based Omnidirectional Shadows"**
 
 Used as a technical reference for understanding tile-based omnidirectional shadow techniques and informing the point-light shadow implementation in Ananthaksh.
 
