@@ -392,7 +392,7 @@ The knowledge, learning, and experiences gained through these institutions have 
 
 ## AI Assistance
 
-ChatGPT was used as an AI assistance tool during the development of Ananthaksh.
+ChatGPT was used only to assist with adding repetitive code segments. The design, implementation approach, technical decisions, integration, and validation of Ananthaksh were carried out by me, based on my study and development experience in computer graphics.
 
 ## Credits
 
