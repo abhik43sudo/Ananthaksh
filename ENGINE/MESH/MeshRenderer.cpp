@@ -16,30 +16,38 @@
 
 #include "MeshRenderer.h"
 #include "Mesh.h"
-#include "LoadShader.h"
+#include "Renderer.h"
+#include "Structinfo.h"
+#include "ShaderManager.h"
 
 
 bool MeshRenderer::PrepareToRender(Mesh *mesh)
 {
     if (!mesh)
+    {
         return false;
+    }
+
 
     sortArrays(mesh);
 
     return createLayoutAndBuffers(mesh);
 }
 
+
 bool MeshRenderer::createLayoutAndBuffers(Mesh *mesh)
 {
     if (!mesh)
     {
         std::cout << "createLayoutAndBuffers: mesh is null\n";
+
         return false;
     }
 
     if (!Device || !DeviceContext)
     {
         std::cout << "createLayoutAndBuffers: Device/context not initialized\n";
+        
         return false;
     }
 
@@ -49,9 +57,11 @@ bool MeshRenderer::createLayoutAndBuffers(Mesh *mesh)
     const std::vector<float>& tangents = mesh->GetTangents();
     const std::vector<unsigned int>& indices = mesh->GetIndices();
 
-    if (vertices.empty() || texcoords.empty() || normals.empty() ||
-        tangents.empty() || indices.empty())
+    if (vertices.empty() || texcoords.empty() || normals.empty() || tangents.empty() || indices.empty())
+    {
         return false;
+    }
+
 
     ID3DBlob* vertexShaderCode = nullptr;
     ID3DBlob* pixelShaderCode = nullptr;
@@ -59,19 +69,17 @@ bool MeshRenderer::createLayoutAndBuffers(Mesh *mesh)
     ID3D11PixelShader* meshPixelShader = nullptr;
     ID3D11InputLayout* inputLayout = nullptr;
 
-    if (!LoadShader::LoadVertexShader(
-            "./media/shaders/gbuffer/gbuffer.vsh",
-            &vertexShaderCode,
-            &meshVertexShader))
+    if (!LoadShader::LoadVertexShader("./media/shaders/base/base.vsh", &vertexShaderCode, &meshVertexShader))
+    {
         return false;
+    }
 
-    if (!LoadShader::LoadPixelShader(
-            "./media/shaders/gbuffer/gbuffer.fsh",
-            &pixelShaderCode,
-            &meshPixelShader))
+    if (!LoadShader::LoadPixelShader("./media/shaders/base/base.fsh", &pixelShaderCode, &meshPixelShader))
     {
         if (vertexShaderCode) vertexShaderCode->Release();
+
         if (meshVertexShader) meshVertexShader->Release();
+        
         return false;
     }
 
@@ -109,17 +117,13 @@ bool MeshRenderer::createLayoutAndBuffers(Mesh *mesh)
     inputElementDesc[3].InputSlotClass = D3D11_INPUT_PER_VERTEX_DATA;
     inputElementDesc[3].InstanceDataStepRate = 0;
 
-    if (Device->CreateInputLayout(
-            inputElementDesc,
-            _ARRAYSIZE(inputElementDesc),
-            vertexShaderCode->GetBufferPointer(),
-            vertexShaderCode->GetBufferSize(),
-            &inputLayout) != S_OK)
+    if (Device->CreateInputLayout(inputElementDesc, _ARRAYSIZE(inputElementDesc), vertexShaderCode->GetBufferPointer(), vertexShaderCode->GetBufferSize(), &inputLayout) != S_OK)
     {
         vertexShaderCode->Release();
         pixelShaderCode->Release();
         meshVertexShader->Release();
         meshPixelShader->Release();
+
         return false;
     }
 
@@ -161,18 +165,14 @@ bool MeshRenderer::createLayoutAndBuffers(Mesh *mesh)
         return true;
     };
 
-    if (!createFloatBuffer(vertices, &vertexBuffer) ||
-        !createFloatBuffer(texcoords, &texcoordBuffer) ||
-        !createFloatBuffer(normals, &normalBuffer) ||
-        !createFloatBuffer(tangents, &tangentBuffer))
+    if (!createFloatBuffer(vertices, &vertexBuffer) || !createFloatBuffer(texcoords, &texcoordBuffer) || !createFloatBuffer(normals, &normalBuffer) || !createFloatBuffer(tangents, &tangentBuffer))
     {
         if (vertexBuffer) vertexBuffer->Release();
         if (texcoordBuffer) texcoordBuffer->Release();
         if (normalBuffer) normalBuffer->Release();
         if (tangentBuffer) tangentBuffer->Release();
         if (inputLayout) inputLayout->Release();
-        if (meshVertexShader) meshVertexShader->Release();
-        if (meshPixelShader) meshPixelShader->Release();
+
         return false;
     }
 
@@ -186,6 +186,7 @@ bool MeshRenderer::createLayoutAndBuffers(Mesh *mesh)
         return false;
 
     D3D11_MAPPED_SUBRESOURCE mappedIndices = {};
+
     if (DeviceContext->Map(indexBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedIndices) != S_OK)
     {
         indexBuffer->Release();
@@ -204,7 +205,10 @@ bool MeshRenderer::createLayoutAndBuffers(Mesh *mesh)
 
     ID3D11RasterizerState* rasterizerState = nullptr;
     if (Device->CreateRasterizerState(&rasterDesc, &rasterizerState) != S_OK)
+    {
         return false;
+    }
+
 
     D3D11_DEPTH_STENCIL_DESC depthDesc = {};
     depthDesc.DepthEnable = TRUE;
@@ -221,7 +225,10 @@ bool MeshRenderer::createLayoutAndBuffers(Mesh *mesh)
 
     ID3D11DepthStencilState* depthStencilState = nullptr;
     if (Device->CreateDepthStencilState(&depthDesc, &depthStencilState) != S_OK)
+    {
         return false;
+    }
+
 
     D3D11_BLEND_DESC blendDesc = {};
     blendDesc.AlphaToCoverageEnable = FALSE;
@@ -237,10 +244,11 @@ bool MeshRenderer::createLayoutAndBuffers(Mesh *mesh)
 
     ID3D11BlendState* blendState = nullptr;
     if (Device->CreateBlendState(&blendDesc, &blendState) != S_OK)
+    {
         return false;
+    }
 
-    mesh->SetVertexShader(meshVertexShader);
-    mesh->SetPixelShader(meshPixelShader);
+
     mesh->SetInputLayout(inputLayout);
     mesh->SetVertexBuffer(vertexBuffer);
     mesh->SetTexcoordBuffer(texcoordBuffer);
@@ -583,7 +591,10 @@ void MeshRenderer::sortArrays(Mesh* mesh)
     mesh->SetNumIndices(static_cast<unsigned int>(serializedIndices.size()));
 }
 
-
+void MeshRenderer::SetRenderer(Renderer* renderer)
+{
+    this->renderer = renderer;
+}
 
 void MeshRenderer::Deallocate()
 {

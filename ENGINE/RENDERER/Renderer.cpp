@@ -19,6 +19,7 @@
 #include "stdafx.h"
 #include <fstream>
 #include <chrono>
+#include "render_states.h"
 
 
 static std::ofstream rendererLog;
@@ -38,7 +39,14 @@ bool Renderer::Prepare(void)
     shaderManager.SetRenderer(this);
 
     shaderManager.Initialize();
-   
+    
+
+    // Loaders
+
+    meshLoader.RegisterLoader(ModelFormat::OBJ, &objLoader);
+
+
+    meshRenderer.SetRenderer(this);
 
     // Scene
     
@@ -128,7 +136,6 @@ void Renderer::Render(void)
         return;
     }
 
-
     // Delta Time
 
     using Clock = std::chrono::steady_clock;
@@ -144,9 +151,11 @@ void Renderer::Render(void)
 
     // Physics
 
-    if (activeScene->GetPhysics())
+    Physics* physics = activeScene->GetPhysics();
+
+    if (physics)
     {
-        activeScene->GetPhysics()->Update(deltaTime);
+        physics->Update(deltaTime);
     }
 
 
@@ -155,7 +164,6 @@ void Renderer::Render(void)
     if (renderMode == RENDER_MODE_WIREFRAME)
     {
         activeScene->RenderMeshOnly(this);
-
         return;
     }
 
@@ -164,12 +172,14 @@ void Renderer::Render(void)
 
     gbuffer.RenderToGBuffer();
 
+    RenderTarget* gbufferTarget = gbuffer.GetRenderTarget();
+
 
     // GBuffer Visualization
 
     if (renderMode == RENDER_MODE_GBUFFER_ALBEDO)
     {
-        Texture* colorTexture = &gbuffer.GetRenderTarget()->frameBufferTextures[1];
+        Texture* colorTexture = &gbufferTarget->frameBufferTextures[1];
 
         finalProcessor.RenderPostProcess(colorTexture);
 
@@ -178,24 +188,27 @@ void Renderer::Render(void)
 
     if (renderMode == RENDER_MODE_GBUFFER_NORMAL_MAP)
     {
-        Texture* colorTexture = &gbuffer.GetRenderTarget()->frameBufferTextures[2];
+        Texture* normalTexture = &gbufferTarget->frameBufferTextures[2];
 
-        finalProcessor.RenderPostProcess(colorTexture);
+        finalProcessor.RenderPostProcess(normalTexture);
 
         return;
     }
 
 
-    // Voxel
+    // Voxel Visualization
 
     if (renderMode == RENDER_MODE_VOXEL)
     {
         voxel.UpdateVoxelGrid();
+
         voxel.FillVoxelFineGrid();
+
         voxel.FillVoxelCoarseGrid();
+
         voxel.VisualizeVoxelGrid();
 
-        Texture* colorTexture = &gbuffer.GetRenderTarget()->frameBufferTextures[0];
+        Texture* colorTexture = &gbufferTarget->frameBufferTextures[0];
 
         finalProcessor.RenderPostProcess(colorTexture);
 
@@ -203,27 +216,66 @@ void Renderer::Render(void)
     }
 
 
-    // Illumination Rendering Pipeline
+    // Point Light Only
+
+    if (lightingMode == LIGHTING_MODE_POINT_LIGHT_ONLY)
+    {
+        activeScene->GetPointLight()->UpdatePointLight();
+
+        pointLightShadowmap.RenderPointLightShadowMaps();
+        pointLightShadowmap.RenderWithPointLight();
+
+        Texture* colorTexture = &gbufferTarget->frameBufferTextures[0];
+
+        finalProcessor.RenderPostProcess(colorTexture);
+        return;
+    }
 
 
-    // Point Light
+    // Direct Light Only
+
+    if (lightingMode == LIGHTING_MODE_DIRECT_LIGHT_ONLY)
+    {
+        activeScene->GetDirectionalLight()->UpdateDirLight();
+
+        activeScene->GetDirectionalLight()->RenderShdowMaps();
+        activeScene->GetDirectionalLight()->RenderWithDirLight();
+
+        Texture* colorTexture = &gbufferTarget->frameBufferTextures[0];
+
+        finalProcessor.RenderPostProcess(colorTexture);
+        return;
+    }
+
+
+    // Indirect / Full Illumination Pipeline
+
+    const bool indirectOnly = (lightingMode == LIGHTING_MODE_INDIRECT_LIGHT_ONLY);
+
+
+    // Point Light Preparation
 
     activeScene->GetPointLight()->UpdatePointLight();
 
     pointLightShadowmap.RenderPointLightShadowMaps();
 
-    pointLightShadowmap.RenderWithPointLight();
+    if (!indirectOnly)
+    {
+        pointLightShadowmap.RenderWithPointLight();
+    }
 
-    
 
     // Lamp Light
 
-    activeScene->GetLampLight()->UpdateLampLightConstantBuffer();
+    if (!indirectOnly)
+    {
+        activeScene->GetLampLight()->UpdateLampLightConstantBuffer();
 
-    activeScene->GetLampLight()->RenderLampLight();
+        activeScene->GetLampLight()->RenderLampLight();
+    }
 
 
-    // Voxel
+    // Voxelization
 
     voxel.UpdateVoxelGrid();
 
@@ -232,21 +284,26 @@ void Renderer::Render(void)
     voxel.FillVoxelCoarseGrid();
 
 
-    // Directional Light
+    // Directional Light Preparation
 
     activeScene->GetDirectionalLight()->UpdateDirLight();
 
     activeScene->GetDirectionalLight()->RenderShdowMaps();
 
-    activeScene->GetDirectionalLight()->RenderWithDirLight();
-
+    if (!indirectOnly)
+    {
+        activeScene->GetDirectionalLight()->RenderWithDirLight();
+    }
 
 
     // God Rays
 
-    godRays.GenerateOcclusionMask();
+    if (!indirectOnly)
+    {
+        godRays.GenerateOcclusionMask();
 
-    godRays.RenderRadialBlur();
+        godRays.RenderRadialBlur();
+    }
 
 
     // Grid Illumination
@@ -254,7 +311,6 @@ void Renderer::Render(void)
     gridIllum.IlluminateFineGridPointLight();
 
     gridIllum.IlluminateCoarseGridPointLight();
-
 
     gridIllum.IlluminateFineGridDirLight();
 
@@ -270,14 +326,14 @@ void Renderer::Render(void)
 
     // Global Illumination
 
-    globalIllum.RenderGlobalIllum();
+    globalIllum.RenderGlobalIllum(lightingMode);
 
     globalIllum.RenderClearPass();
 
 
     // Final Processing
 
-    Texture* colorTexture = &gbuffer.GetRenderTarget()->frameBufferTextures[0];
+    Texture* colorTexture = &gbufferTarget->frameBufferTextures[0];
 
     if (renderMode == RENDER_MODE_EFFECT)
     {
@@ -287,7 +343,7 @@ void Renderer::Render(void)
 
         return;
     }
-    
+
     if (renderMode == RENDER_MODE_LAMP_LIGHT)
     {
         Texture* lampLightTexture = activeScene->GetLampLight()->GetLampLightTexture();
@@ -298,15 +354,28 @@ void Renderer::Render(void)
     }
 
     finalProcessor.RenderPostProcess(colorTexture);
-
 }
 
 
-void Renderer::SetRenderMode(RENDER_MODE mode)
+void Renderer::SetRenderMode(RenderMode mode)
 {
     renderMode = mode;
 }
 
+void Renderer::SetLightingMode(LightingMode mode)
+{
+    lightingMode = mode;
+}
+
+RenderMode Renderer::GetRenderMode() const
+{
+    return renderMode;
+}
+
+LightingMode Renderer::GetLightingMode() const
+{
+    return lightingMode;
+}
 
 void Renderer::Deallocate(void)
 {

@@ -111,11 +111,15 @@ bool Scene::PrepareActiveScene(Renderer* renderer, MeshLoader* meshLoader, MeshR
         switch (object->GetPhysicsType())
         {
             case PhysicsType::STATIC:
+
                 physics.CreateStaticMesh(object);
+
                 break;
 
             case PhysicsType::DYNAMIC:
+
                 physics.CreateDynamicMesh(object, 1.0f);
+                
                 break;
 
             case PhysicsType::NONE:
@@ -131,9 +135,6 @@ bool Scene::PrepareActiveScene(Renderer* renderer, MeshLoader* meshLoader, MeshR
 
     return true;
 }
-
-
-
 
 bool Scene::LoadObjects(MeshLoader* meshLoader, MeshRenderer* meshRenderer, PathManager* pathManager)
 {

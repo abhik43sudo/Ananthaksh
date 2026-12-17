@@ -36,20 +36,10 @@
 #include "GodRays.h"
 #include "Smoke.h"
 #include "PathManager.h"
+#include "render_states.h"
+#include "ObjLoader.h"
+#include "render_states.h"
 
-
-    enum RENDER_MODE
-    {
-        RENDER_MODE_ILLUMINATED = 0,
-        RENDER_MODE_GBUFFER_ALBEDO,
-        RENDER_MODE_GBUFFER_NORMAL_MAP,
-        RENDER_MODE_VOXEL,
-        RENDER_MODE_WIREFRAME,
-        RENDER_MODE_LAMP_LIGHT,
-        RENDER_MODE_POINT_LIGHT,
-        RENDER_MODE_DIRECT_LIGHT,
-        RENDER_MODE_EFFECT
-    };
 
 class Renderer
 {
@@ -66,6 +56,7 @@ private:
 
 
     MeshLoader meshLoader;
+    ObjLoader objLoader;
     MeshRenderer meshRenderer;
     GlobalIllum globalIllum;
     Picker picker;
@@ -85,7 +76,9 @@ private:
     int width = 0;
     int height = 0;
 
-    RENDER_MODE renderMode = RENDER_MODE_ILLUMINATED;
+    RenderMode renderMode = RENDER_MODE_ILLUMINATED;
+
+    LightingMode lightingMode = LIGHTING_MODE_ILLUMINATED;
 
     bool InitializeLog();
     
@@ -128,7 +121,13 @@ public:
 
     void Resize(int width, int height);
 
-    void SetRenderMode(RENDER_MODE mode);
+    void SetRenderMode(RenderMode mode);
+
+    RenderMode GetRenderMode() const;
+
+    void SetLightingMode(LightingMode mode);
+
+    LightingMode GetLightingMode() const;
 };
 
 #endif

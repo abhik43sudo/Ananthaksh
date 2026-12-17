@@ -2,9 +2,9 @@
 
 **Ananthaksh** is inspired by the Sanskrit name **Anantākṣa (अनन्ताक्ष)**, meaning **“infinite view,” “limitless vision,” or “having endless eyes.”** The name reflects the project's vision of exploring real-time graphics and rendering.
 
-Ananthaksh is a C++ game engine built using Microsoft DirectX 11. The project brings together real-time rendering, global illumination, lighting, shadow techniques, physics, audio, and other engine systems.
+Ananthaksh is a C++ game engine built using Microsoft DirectX 11. It brings together real-time rendering, global illumination, lighting, shadow techniques, physics, audio, scene management, and other engine systems.
 
-A major highlight of the project is the implementation of **Rasterized Voxel-Based Dynamic Global Illumination**, achieving real-time global illumination with point lights and directional lights, along with corresponding shadow techniques.
+A major feature of the project is **Rasterized Voxel-Based Dynamic Global Illumination**, which provides real-time global illumination with point lights and directional lights, together with their corresponding shadow techniques.
 
 ## Demo Video
 
@@ -19,14 +19,14 @@ Watch Ananthaksh in action:
 Implementation of rasterized voxel-based global illumination based on the technique presented in *GPU Pro 4*.
 
 - Rasterized voxel-based scene representation.
-- Dynamic global illumination achieved in real time.
+- Dynamic global illumination in real time.
 - Support for point lights and directional lights.
 - Integration of lighting and shadow information into the rendering pipeline.
 
 ### Lighting and Shadows
 
-- Point light rendering.
-- Directional light rendering.
+- Point-light rendering.
+- Directional-light rendering.
 - Omnidirectional shadow rendering for point lights.
 - Point-light shadow implementation informed by the tile-based omnidirectional shadow technique discussed in *GPU Pro 6*.
 
@@ -57,7 +57,7 @@ Implementation of rasterized voxel-based global illumination based on the techni
 ```text
 Ananthaksh/
 │
-├── BUILD/                  # Build output
+├── BUILD/                  # Build output (generated)
 ├── CONFIG/                 # Configuration files
 ├── ENGINE/                 # Engine source code
 │   ├── AUDIO/
@@ -75,10 +75,11 @@ Ananthaksh/
 │   └── WINDOW/
 ├── EXTERNAL/                # External dependencies
 │   ├── Bullet/
+│   │   ├── include/
+│   │   └── lib/x64/Release/
 │   ├── DirectX11/
-│   │   ├── includes/        # Populate from the DirectX SDK
-│   │   └── lib/
-│   │       └── x64/         # Populate from the DirectX SDK
+│   │   ├── includes/
+│   │   └── lib/x64/
 │   └── ImGui/
 ├── MEDIA/                   # Models, textures, shaders and audio
 ├── main.cpp
@@ -87,24 +88,26 @@ Ananthaksh/
 └── README.md
 ```
 
+Keep the directory structure unchanged. The build and run scripts use paths relative to the project root.
+
 ## System Requirements
 
 ### Operating System
 
-- Microsoft Windows 10 (64-bit)
+- Microsoft Windows 10 (64-bit).
 
 ### Development Environment
 
-- Microsoft Visual Studio C++ Build Tools (MSVC)
-- x64 Native Tools Command Prompt for Visual Studio
-- Windows SDK version `10.0.22000.0` (the version currently referenced by `build.bat`)
-- Microsoft DirectX SDK (June 2010)
+- Microsoft Visual Studio C++ Build Tools (MSVC).
+- **x64 Native Tools Command Prompt for Visual Studio.**
+- Windows SDK version `10.0.22000.0` (the version referenced by the supplied `build.bat`).
+- Microsoft DirectX SDK (June 2010), for the DirectX headers and libraries required by this project.
 
 ### Graphics Hardware
 
-- DirectX 11-compatible graphics card
-- NVIDIA GeForce GTX 1650 (tested configuration)
-- Sufficient system memory and graphics memory to run the demo
+- DirectX 11-compatible graphics card.
+- NVIDIA GeForce GTX 1650 (tested configuration).
+- Sufficient system memory and graphics memory to run the demo.
 
 ## Tested Environment
 
@@ -118,151 +121,204 @@ Ananthaksh/
 
 | Dependency | Purpose | Setup |
 |---|---|---|
-| Microsoft DirectX SDK (June 2010) | DirectX headers and libraries, including legacy DirectX components used by the project | Download and install separately; follow the setup instructions below |
-| DXUT11 sample files from the DirectX SDK | `DXUT.h` and the `SDKwavefile` audio helper source | Obtain separately from the DirectX SDK sample files; follow the setup instructions below |
-| Windows SDK | Windows headers and libraries | Install separately |
-| Bullet Physics | Physics simulation | `EXTERNAL/Bullet/` |
-| Dear ImGui | Debug interface and UI | `EXTERNAL/ImGui/` |
+| Microsoft DirectX SDK (June 2010) | Legacy DirectX headers and libraries, including D3DX11 components; the build script also contains a DXUT11 Core include path | Install separately, copy the required headers and x64 libraries into `EXTERNAL/DirectX11/`, and verify the SDK paths in `build.bat` |
+| Windows SDK `10.0.22000.0` | Windows headers and system libraries | Install through Visual Studio Installer or the Windows SDK installer |
+| Bullet Physics | Physics simulation | Headers and x64 Release libraries are expected under `EXTERNAL/Bullet/` |
+| Dear ImGui | Debug interface and UI | ImGui source and DirectX 11 / Win32 backend files are compiled from `EXTERNAL/ImGui/` by `build.bat` |
 | XAudio2 | Audio support | Windows SDK / system libraries |
 
-The Microsoft DirectX SDK headers, libraries, and `SDKwavefile` sample files are not bundled in this repository. The `EXTERNAL/DirectX11/` directories are provided as the destination structure for the required SDK headers and x64 libraries. Users must obtain the Microsoft SDK components separately and comply with their applicable terms.
+The engine uses XAudio2 for audio. XAudio2 is linked through the Windows SDK and system libraries.
 
 Refer to `THIRD_PARTY_NOTICES.md` and the licence files distributed with each dependency for applicable third-party copyright and licence information.
 
 ## Getting the Source Code
 
-Clone the repository:
+### Option 1: Clone the repository
+
+On the Ananthaksh GitHub repository page, select **Code**, choose **HTTPS**, and copy the repository URL. Then run the following command in a terminal:
 
 ```cmd
 git clone <repository-url>
 ```
 
-Alternatively, download the repository as a ZIP archive and extract it.
+### Option 2: Download the ZIP archive
 
-Keep the directory structure unchanged because the build and runtime scripts use relative paths.
+On the GitHub repository page, select **Code → Download ZIP**, then extract the archive to a folder on your machine.
 
-## DirectX SDK Setup
+For either option, keep the extracted project directory structure unchanged. The build and run scripts use relative paths.
 
-Ananthaksh uses Microsoft DirectX 11 and components from the **Microsoft DirectX SDK (June 2010)**. The SDK files are not included in this repository.
+## Prepare the Dependencies
 
-### 1. Download and Install the DirectX SDK
+Complete these steps before running `build.bat`.
+
+### 1. Install Visual Studio C++ Build Tools
+
+Install Visual Studio or Visual Studio Build Tools with the **Desktop development with C++** workload. Make sure the installation includes:
+
+- MSVC C++ build tools for x64.
+- Windows SDK `10.0.22000.0`.
+- Windows resource compiler (`rc.exe`) and linker (`link.exe`), which are included with the build tools.
+
+The supplied build script uses the fixed Windows SDK version `10.0.22000.0`. If that SDK version is not installed, install it through Visual Studio Installer under **Individual components**. After installation, verify the DirectX SDK `DXUT11\Core` path and the Windows SDK `um`, `shared`, and x64 library paths in `build.bat`; update them to match your installation if necessary.
+
+### 2. Install the Microsoft DirectX SDK (June 2010)
 
 Download and install the [Microsoft DirectX SDK (June 2010)](https://www.microsoft.com/en-us/download/details.aspx?id=6812).
 
-### 2. Populate the DirectX Include Folder
+The SDK provides legacy DirectX headers and libraries used by the project. The SDK's standard installation location is:
 
-Locate the `Include` folder in the DirectX SDK installation.
+```text
+C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\
+```
 
-Copy the **contents** of the SDK's `Include` folder into:
+### 3. Populate the DirectX include directory
+
+Open the DirectX SDK installation directory and locate its `Include` folder. Copy the **contents** of that folder into:
 
 ```text
 EXTERNAL/DirectX11/includes/
 ```
 
-### 3. Populate the DirectX x64 Library Folder
+Copy the files and subdirectories inside `Include`; do not create an extra nested `Include` directory.
 
-Locate the `Lib/x64` folder in the DirectX SDK installation.
+### 4. Populate the DirectX x64 library directory
 
-Copy the **contents** of the SDK's `Lib/x64` folder into:
+Locate the SDK's `Lib/x64` folder. Copy the **contents** of that folder into:
 
 ```text
 EXTERNAL/DirectX11/lib/x64/
 ```
 
-Use the x64 libraries because the supplied build script creates a 64-bit application.
+Use the x64 libraries because `build.bat` links a 64-bit application. Do not copy the SDK's Win32 libraries into this directory.
 
-### 4. Set Up SDKWaveFile and DXUT
+The DirectX SDK files are subject to Microsoft's terms. They are not part of the Ananthaksh source code licence.
 
-Ananthaksh uses Microsoft's `SDKwavefile.cpp` and `SDKwavefile.h` sample files for WAV audio loading. These files are not included in this repository.
+### 5. Verify the DXUT11 Core include path
 
-Obtain the following files from the DirectX SDK's DXUT11 sample source:
-
-- `SDKwavefile.cpp`
-- `SDKwavefile.h`
-
-Copy both files into:
-
-```text
-ENGINE/AUDIO/
-```
-
-Update the path in `build.bat`.
-
-The `SDKwavefile.cpp` source includes `DXUT.h`. The supplied `build.bat` therefore also requires the DXUT11 Core directory to be available.
-
-By default, `build.bat` expects the DXUT11 Core directory at:
+The supplied `build.bat` contains this additional DirectX SDK include path:
 
 ```text
 C:\Program Files (x86)\Microsoft DirectX SDK (June 2010)\Samples\C++\DXUT11\Core
 ```
 
-If the SDK is installed in a different location, update the corresponding DXUT11 Core include path in `build.bat`.
+This path is added in the `INCLUDES` variable in `build.bat`. Check that the `DXUT11\Core` directory exists at that location on your machine. If you installed the DirectX SDK in another directory, update this include path in `build.bat` to point to your installation's `Samples\C++\DXUT11\Core` folder.
 
-### 5. Check the Windows SDK Path
+### 6. Check the Bullet Physics files
 
-The supplied `build.bat` currently references Windows SDK version `10.0.22000.0` for its include and library paths.
+The build script expects the Bullet headers and prebuilt x64 Release libraries at these locations:
 
-If you have a different Windows SDK version installed, update the corresponding paths in `build.bat` to match your installation.
-
-## Building the Project
-
-### 1. Install the Development Tools
-
-Install:
-
-- Visual Studio C++ Build Tools (MSVC)
-- Windows SDK
-- Microsoft DirectX SDK (June 2010)
-
-Complete the DirectX SDK setup described above before building.
-
-### 2. Open the Build Environment
-
-Open **x64 Native Tools Command Prompt for Visual Studio**.
-
-### 3. Navigate to the Project Directory
-
-```cmd
-cd path\to\Ananthaksh
+```text
+EXTERNAL/Bullet/include/
+EXTERNAL/Bullet/lib/x64/Release/
 ```
 
-### 4. Build
+The following library files are required by the supplied build script:
+
+```text
+BulletDynamics.lib
+BulletCollision.lib
+LinearMath.lib
+```
+
+Check that all three files and the Bullet headers are present. If they are not included in your checkout, obtain Bullet Physics, build the required libraries for **x64 Release**, and place the headers and libraries in the paths above.
+
+### 7. Check the Dear ImGui files
+
+The build script compiles Dear ImGui and its Win32 / DirectX 11 backends from the repository. Check that the following files are present:
+
+```text
+EXTERNAL/ImGui/imgui.cpp
+EXTERNAL/ImGui/imgui_draw.cpp
+EXTERNAL/ImGui/imgui_tables.cpp
+EXTERNAL/ImGui/imgui_widgets.cpp
+EXTERNAL/ImGui/backends/imgui_impl_win32.cpp
+EXTERNAL/ImGui/backends/imgui_impl_dx11.cpp
+```
+
+No separate ImGui library build is required by the supplied batch file.
+
+### 8. Verify the Windows SDK paths
+
+The supplied `build.bat` refers to Windows SDK version `10.0.22000.0` at the following locations:
+
+**Include directories** (listed in the `INCLUDES` variable):
+
+```text
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.22000.0\um
+C:\Program Files (x86)\Windows Kits\10\Include\10.0.22000.0\shared
+```
+
+**Library directory** (listed in the `LIBPATHS` variable):
+
+```text
+C:\Program Files (x86)\Windows Kits\10\Lib\10.0.22000.0\um\x64
+```
+
+After installing the Windows SDK, verify that these folders exist on your machine. If your SDK is installed in a different location or you have a different SDK version, update the corresponding paths in both `INCLUDES` and `LIBPATHS` in `build.bat`. Keep the library path set to the **x64** library directory because the project is built for x64.
+
+## Build the Project
+
+Follow these steps in order on the machine where you want to build Ananthaksh.
+
+### 1. Open the x64 build environment
+
+From the Windows Start menu, open:
+
+**x64 Native Tools Command Prompt for Visual Studio**
+
+Use the x64 prompt, not the x86 or Win32 prompt. The supplied `build.bat` checks that the MSVC environment targets x64.
+
+### 2. Navigate to the project root
+
+Change directory to the folder that contains `build.bat`, `run.bat`, `main.cpp`, `ENGINE/`, `EXTERNAL/`, `CONFIG/` and `MEDIA/`.
+
+Example:
+
+```cmd
+cd C:\path\to\Ananthaksh
+```
+
+### 3. Run the build script
+
+Execute:
 
 ```cmd
 build.bat
 ```
 
-The script compiles the engine and application source files, compiles the Windows resource file, and links the required libraries.
+The script compiles the engine and application source files, compiles the Windows resource file, and links the required libraries. Build output and intermediate object files are placed under `BUILD/`.
 
-The generated executable is:
+After a successful build, the executable is created at:
 
 ```text
 BUILD/ananthaksh.exe
 ```
 
-### Build Options
+### Build options
 
-**Normal build**
+**Normal build** — compile and link the project:
 
 ```cmd
 build.bat
 ```
 
-**Rebuild object files**
+**Rebuild object files** — remove existing object files and compile again:
 
 ```cmd
 build.bat rebuild
 ```
 
-**Clean build artifacts**
+**Clean build artifacts** — remove the `BUILD/` directory and its generated files:
 
 ```cmd
 build.bat clean
 ```
 
-## Running the Demo
+After cleaning, run `build.bat` again to create a new executable.
 
-After a successful build, execute:
+## Run the Demo
+
+After the build completes successfully, run the application from the project root:
 
 ```cmd
 run.bat
@@ -274,7 +330,33 @@ The script launches:
 BUILD/ananthaksh.exe
 ```
 
-The application runs with the project root as its working directory. This is important because the engine uses relative paths to locate configuration files and media resources.
+`run.bat` sets the project root as the application's working directory. This is important because the engine uses relative paths to load configuration files and resources. Keep `CONFIG/` and `MEDIA/` in their original locations, and run the application through `run.bat` or otherwise set the working directory to the project root.
+
+## Troubleshooting
+
+### `build.bat` reports that the x64 MSVC environment is required
+
+Close the current terminal and open **x64 Native Tools Command Prompt for Visual Studio**. Then navigate back to the project root and run `build.bat` again.
+
+### A DirectX header cannot be found
+
+Check that the contents of the DirectX SDK `Include` folder were copied into `EXTERNAL/DirectX11/includes/`. Make sure the files were not copied into an additional nested folder.
+
+### A DirectX library cannot be found during linking
+
+Check that the contents of the SDK's `Lib/x64` folder were copied into `EXTERNAL/DirectX11/lib/x64/` and that the x64 files are present. Also verify the Windows SDK x64 library path in the `LIBPATHS` variable in `build.bat`.
+
+### A Bullet header or `.lib` file cannot be found
+
+Check `EXTERNAL/Bullet/include/` and `EXTERNAL/Bullet/lib/x64/Release/`. Confirm that `BulletDynamics.lib`, `BulletCollision.lib`, and `LinearMath.lib` are available in the latter folder.
+
+### The Windows SDK include or library path cannot be found
+
+Install Windows SDK `10.0.22000.0`, or update the Windows SDK `um`, `shared`, and x64 library paths in the `INCLUDES` and `LIBPATHS` variables in `build.bat` to match the version and installation location on your machine. Also verify that the DirectX SDK `DXUT11\Core` include path points to the correct folder.
+
+### The application cannot find configuration files or media resources
+
+Run `run.bat` from the project root and preserve the original `CONFIG/` and `MEDIA/` directory structure.
 
 ## Configuration and Resources
 
@@ -284,9 +366,7 @@ Configuration files are maintained under:
 CONFIG/
 ```
 
-The `MEDIA` directory contains resources used by the engine, including models, textures, shaders, and audio assets.
-
-Keep the original directory structure unless corresponding resource paths are updated.
+The `MEDIA/` directory contains the resources used by the engine, including models, textures, shaders, and audio assets. Keep the original directory structure unless the corresponding resource paths are updated in the source code or configuration files.
 
 ## Acknowledgements
 
@@ -316,13 +396,9 @@ Please refer to `THIRD_PARTY_NOTICES.md` and the respective projects' licence fi
 
 ## Microsoft DirectX SDK Components
 
-Ananthaksh uses Microsoft DirectX 11 and XAudio2. It also requires certain components from the Microsoft DirectX SDK (June 2010), including DirectX headers, libraries, and DXUT11 sample files.
+Ananthaksh uses Microsoft DirectX 11 and selected components from the **Microsoft DirectX SDK (June 2010)**. The DirectX SDK headers and x64 libraries required by the build must be obtained separately and placed in the `EXTERNAL/DirectX11/` directories as described above.
 
-These Microsoft SDK files are **not bundled in this repository**. Users must obtain them separately from Microsoft and follow the applicable Microsoft licence terms.
-
-The `SDKwavefile.cpp` and `SDKwavefile.h` files are Microsoft sample-code components required by the engine's audio implementation. They must be obtained separately and placed in `ENGINE/AUDIO` as described in the DirectX SDK Setup section.
-
-Microsoft retains all applicable rights to its original components. Ananthaksh is an independent project and is not affiliated with or endorsed by Microsoft.
+The Microsoft DirectX SDK is not part of the Ananthaksh source-code licence. Microsoft retains all applicable rights to its SDK components. Ananthaksh is an independent project and is not affiliated with or endorsed by Microsoft.
 
 ## References
 

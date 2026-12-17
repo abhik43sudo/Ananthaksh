@@ -36,6 +36,12 @@ cbuffer CAMERA_UB: register(b0)
 	float nearFarClipDistance;
 }; 
 
+cbuffer GLOBAL_ILLUMINATION_UB : register(b1)
+{
+    int indirectOnly;
+    float3 padding;
+};
+
 cbuffer CUSTOM_UB: register(b2)
 {	
 	matrix gridViewProjMatrices[6];
@@ -153,7 +159,16 @@ FS_OUTPUT main(GS_OUTPUT input)
 	diffuseIllum /= PI;
 
 
-	float3 outputColor = diffuseIllum*albedo;
+	float3 outputColor;
+
+	if (indirectOnly != 0)
+	{
+		outputColor = diffuseIllum;
+	}
+	else
+	{
+		outputColor = diffuseIllum * albedo;
+	}
 
 	
 	output.fragColor = float4(outputColor,1.0f);

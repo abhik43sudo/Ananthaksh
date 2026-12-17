@@ -77,35 +77,54 @@ void SceneObject::SetRotation(const Vector3D& value)
     rotation = value;
 }
 
-
 const Vector3D& SceneObject::GetRotation() const
 {
     return rotation;
 }
-
 
 Mesh* SceneObject::GetMesh()
 {
     return &mesh;
 }
 
+void SceneObject::SetModelFormat(ModelFormat format)
+{
+    modelFormat = format;
+}
+
+ModelFormat SceneObject::GetModelFormat() const
+{
+    return modelFormat;
+}
+
 
 bool SceneObject::Load(MeshLoader* meshLoader)
 {
     if (!meshLoader || modelPath.empty())
+    {
         return false;
+    }
 
-    if (!meshLoader->LoadMeshFromOBJ(modelPath, &mesh))
+    if (!meshLoader->LoadMesh(modelPath, modelFormat, &mesh))
+    {
         return false;
+    }
+
 
     mesh.SetX(translation.x);
+
     mesh.SetY(translation.y);
+
     mesh.SetZ(translation.z);
+
 
     mesh.SetScale(scale);
 
+
     mesh.SetRotationAngleX(rotation.x);
+
     mesh.SetRotationAngleY(rotation.y);
+
     mesh.SetRotationAngleZ(rotation.z);
 
     return true;

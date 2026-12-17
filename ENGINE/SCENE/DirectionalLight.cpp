@@ -703,6 +703,8 @@ void DirectionalLight::VisualizeShadowMap()
 	}
 
 
+
+
 	// buffer
 
 	DeviceContext->IASetInputLayout(renderer->GetQuad()->GetInputLayout());
@@ -717,11 +719,19 @@ void DirectionalLight::VisualizeShadowMap()
 
 	// shader
 
-	DeviceContext->VSSetShader(renderer->GetQuad()->GetVertexShader(), nullptr, 0);
+	ShaderManager* shaderManager = renderer->GetShaderManager();
 
-	DeviceContext->GSSetShader(renderer->GetQuad()->GetGeometryShader(), nullptr, 0);
+	if (!shaderManager)
+    return;
 
-	DeviceContext->PSSetShader(pixelShader_ShadowMapTest, nullptr, 0);
+	ShaderProgram* quadShader = shaderManager->Get(QUAD_SHADER);
+
+
+	DeviceContext->VSSetShader(quadShader->vertexShader,   nullptr, 0);
+
+	DeviceContext->GSSetShader(quadShader->geometryShader, nullptr, 0);
+
+	DeviceContext->PSSetShader(pixelShader_ShadowMapTest,  nullptr, 0);
 
 
 	// shader params

@@ -4,7 +4,7 @@
 #include "backends/imgui_impl_win32.h"
 #include "backends/imgui_impl_dx11.h"
 #include "Engine.h"
-
+#include "render_states.h"
 
 
 
@@ -42,10 +42,12 @@ void UIManager::BeginFrame()
 
 void UIManager::Render()
 {
-    ImGui::SetNextWindowSize(ImVec2(320.0f, 380.0f), ImGuiCond_Always);
+    ImGui::SetNextWindowSize(ImVec2(340.0f, 500.0f), ImGuiCond_Always);
 
     ImGui::Begin("Engine Settings");
-    
+
+    // Scene Selection
+
     const char* scenes[] =
     {
         "Scene 1",
@@ -53,96 +55,93 @@ void UIManager::Render()
     };
 
     ImGui::Separator();
+
     ImGui::Text("Select Scene");
 
     if (ImGui::Combo("##SelectScene", &selectedScene, scenes, IM_ARRAYSIZE(scenes)))
-    {   
+    {
         std::cout << "Selected scene " << selectedScene << std::endl;
-        
+
         if (!engine->SetActiveScene(selectedScene))
         {
-            return;
+            std::cout << "Failed to activate scene " << selectedScene << std::endl;
         }
     }
 
-    
+
+    // Visualization
+
     ImGui::Separator();
+
     ImGui::Text("Visualization");
 
-
-    static int selectedMode = RENDER_MODE_ILLUMINATED;
-
-    if (ImGui::RadioButton("Illuminated", selectedMode == RENDER_MODE_ILLUMINATED))
+    if (ImGui::RadioButton("Default", engine->GetRenderMode() == RENDER_MODE_ILLUMINATED))
     {
-        selectedMode = RENDER_MODE_ILLUMINATED;
-
         engine->SetRenderMode(RENDER_MODE_ILLUMINATED);
     }
 
-    if (ImGui::RadioButton("GBuffer - Albedo", selectedMode == RENDER_MODE_GBUFFER_ALBEDO))
+    if (ImGui::RadioButton("GBuffer - Albedo", engine->GetRenderMode() == RENDER_MODE_GBUFFER_ALBEDO))
     {
-        selectedMode = RENDER_MODE_GBUFFER_ALBEDO;
-        
         engine->SetRenderMode(RENDER_MODE_GBUFFER_ALBEDO);
     }
 
-    if (ImGui::RadioButton("GBuffer - Normal Map", selectedMode == RENDER_MODE_GBUFFER_NORMAL_MAP))
+    if (ImGui::RadioButton("GBuffer - Normal Map", engine->GetRenderMode() == RENDER_MODE_GBUFFER_NORMAL_MAP))
     {
-        selectedMode = RENDER_MODE_GBUFFER_NORMAL_MAP;
-        
         engine->SetRenderMode(RENDER_MODE_GBUFFER_NORMAL_MAP);
     }
 
-    if (ImGui::RadioButton("Voxel", selectedMode == RENDER_MODE_VOXEL))
+    if (ImGui::RadioButton("Voxel", engine->GetRenderMode() == RENDER_MODE_VOXEL))
     {
-        selectedMode = RENDER_MODE_VOXEL;
-
         engine->SetRenderMode(RENDER_MODE_VOXEL);
     }
 
-    if (ImGui::RadioButton("Wireframe", selectedMode == RENDER_MODE_WIREFRAME))
+    if (ImGui::RadioButton("Wireframe", engine->GetRenderMode() == RENDER_MODE_WIREFRAME))
     {
-        selectedMode = RENDER_MODE_WIREFRAME;
-
         engine->SetRenderMode(RENDER_MODE_WIREFRAME);
     }
 
-
-    if (ImGui::RadioButton("Effect", selectedMode == RENDER_MODE_EFFECT))
+    if (ImGui::RadioButton("Effect", engine->GetRenderMode() == RENDER_MODE_EFFECT))
     {
-        selectedMode = RENDER_MODE_EFFECT;
-
         engine->SetRenderMode(RENDER_MODE_EFFECT);
     }
 
-
-    if (ImGui::RadioButton("Lamp", selectedMode == RENDER_MODE_LAMP_LIGHT))
+    if (ImGui::RadioButton("Lamp", engine->GetRenderMode() == RENDER_MODE_LAMP_LIGHT))
     {
-        selectedMode = RENDER_MODE_LAMP_LIGHT;
-
         engine->SetRenderMode(RENDER_MODE_LAMP_LIGHT);
     }
 
 
-
-    // ImGui::Checkbox("Lamp Light", &lampEnabled);
-
-    
-    // if (lampEnabled)
-    // {
-    //     selectedMode = RENDER_MODE_LAMP_LIGHT;
-
-    //     engine->SetRenderMode(RENDER_MODE_LAMP_LIGHT);
-    // }
-    // else
-    // {
-    //     selectedMode = RENDER_MODE_ILLUMINATED;
-
-    //     engine->SetRenderMode(RENDER_MODE_ILLUMINATED);
-    // }
-
+    // Lighting Mode
 
     ImGui::Separator();
+
+    ImGui::Text("Lighting Mode");
+
+    if (ImGui::RadioButton("Illuminated", engine->GetLightingMode() == LIGHTING_MODE_ILLUMINATED))
+    {
+        engine->SetLightingMode(LIGHTING_MODE_ILLUMINATED);
+    }
+
+    if (ImGui::RadioButton("Point Light Only", engine->GetLightingMode() == LIGHTING_MODE_POINT_LIGHT_ONLY))
+    {
+        engine->SetLightingMode(LIGHTING_MODE_POINT_LIGHT_ONLY);
+    }
+
+    if (ImGui::RadioButton("Direct Light Only", engine->GetLightingMode() == LIGHTING_MODE_DIRECT_LIGHT_ONLY))
+    {
+        engine->SetLightingMode(LIGHTING_MODE_DIRECT_LIGHT_ONLY);
+    }
+
+    if (ImGui::RadioButton("Indirect Light Only", engine->GetLightingMode() == LIGHTING_MODE_INDIRECT_LIGHT_ONLY))
+    {
+        engine->SetLightingMode(LIGHTING_MODE_INDIRECT_LIGHT_ONLY);
+    }
+
+
+    // Physics
+
+    ImGui::Separator();
+
     ImGui::Text("Physics");
 
     Scene* activeScene = engine->GetSceneManager()->GetActiveScene();
@@ -169,14 +168,16 @@ void UIManager::Render()
         }
     }
 
-    ImGui::Separator();
 
+    // Camera Controls
+
+    ImGui::Separator();
     ImGui::Text("Camera Controls");
+
     ImGui::BulletText("F1 - Toggle Camera Input ON / OFF");
     ImGui::BulletText("W / A / S / D - Camera Movement");
     ImGui::BulletText("Mouse - Camera Look");
 
-    ImGui::Separator();
 
     ImGui::End();
 

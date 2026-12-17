@@ -628,6 +628,7 @@ void GBuffer::RenderSceneObjects(Scene* scene)
         DeviceContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 
         // Mesh data
+		
         const std::vector<Group>& groups	 	= sceneMesh->GetGroups();
 
         const std::vector<Materials>& materials = sceneMesh->GetMaterials();

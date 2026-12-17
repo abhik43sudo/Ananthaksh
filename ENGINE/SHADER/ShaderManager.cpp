@@ -904,6 +904,72 @@ bool ShaderManager::CreateSmokeShader(ShaderProgram& program)
     );
 }
 
+bool ShaderManager::CreateQuadShader(ShaderProgram& program)
+{
+    if (!renderer)
+    {
+        return false;
+    }
+
+    PathManager* pathManager = renderer->GetPathManager();
+
+    if (!pathManager)
+    {
+        return false;
+    }
+
+    static D3D11_INPUT_ELEMENT_DESC layout[] =
+    {
+        INPUT_POSITION,
+        INPUT_TEXCOORD
+    };
+
+    return CreateShaderProgram(
+        program,
+        pathManager->GetPath("SHADERS", "quad/postQuad.vsh"),
+        std::string(),
+        pathManager->GetPath("SHADERS", "quad/postQuad.gsh"),
+        std::string(),
+        layout,
+        ARRAYSIZE(layout)
+    );
+}
+
+bool ShaderManager::CreateBaseShader(ShaderProgram& program)
+{
+    if (!renderer)
+    {
+        return false;
+    }
+
+    PathManager* pathManager = renderer->GetPathManager();
+
+    if (!pathManager)
+    {
+        return false;
+    }
+
+    static D3D11_INPUT_ELEMENT_DESC layout[] =
+    {
+        INPUT_POSITION,
+        INPUT_TEXCOORD,
+        INPUT_NORMAL,
+        INPUT_TANGENT
+    };
+
+    return CreateShaderProgram(
+        program,
+        pathManager->GetPath("SHADERS", "base/base.vsh"),
+        pathManager->GetPath("SHADERS", "base/base.fsh"),
+        std::string(),
+        std::string(),
+        layout,
+        ARRAYSIZE(layout)
+    );
+}
+
+
+
 bool ShaderManager::Initialize()
 {
     if (!Device)
@@ -1099,6 +1165,21 @@ bool ShaderManager::Initialize()
         
         return false;
     }
+
+    if (!CreateQuadShader(shaderPrograms[QUAD_SHADER]))
+    {
+        Deallocate();
+        
+        return false;
+    }
+
+    if (!CreateBaseShader(shaderPrograms[BASE_SHADER]))
+    {
+        Deallocate();
+        
+        return false;
+    }
+
 
     if (!CreateFinalPassShaderWithEffect(shaderPrograms[FINAL_PASS_EFFECT_SHADER]))
     {

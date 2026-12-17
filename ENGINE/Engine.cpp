@@ -153,9 +153,24 @@ SceneManager* Engine::GetSceneManager()
 }
 
 
-void Engine::SetRenderMode(RENDER_MODE mode)
+void Engine::SetRenderMode(RenderMode mode)
 {
     renderer.SetRenderMode(mode);
+}
+
+RenderMode Engine::GetRenderMode() const
+{
+    return renderer.GetRenderMode();
+}
+
+void Engine::SetLightingMode(LightingMode mode)
+{
+    renderer.SetLightingMode(mode);
+}
+
+LightingMode Engine::GetLightingMode() const
+{
+    return renderer.GetLightingMode();
 }
 
 void Engine::Shutdown(void)

@@ -17,47 +17,29 @@
 #ifndef MESH_LOADER_H
 #define MESH_LOADER_H
 
-
+#include <map>
 #include <string>
-#include <vector>
-#include "Structinfo.h"
-#include "Mesh.h"
+
+#include "render_states.h"
+#include "IMeshFormatLoader.h"
 #include "PathManager.h"
+
+class Mesh;
 
 class MeshLoader
 {
+
 private:
+
+    std::map<ModelFormat, IMeshFormatLoader*> formatLoaders;
 
     PathManager* pathManager = nullptr;
 
-    float maxX = 0.0f;
-    float minX = 0.0f;
-    float maxY = 0.0f;
-    float minY = 0.0f;
-    float maxZ = 0.0f;
-    float minZ = 0.0f;
-
-    ID3D11SamplerState* trilinearSampler = nullptr;
-
 public:
-    bool LoadMeshFromOBJ(std::string file, Mesh *mesh);
 
-    void PrintMeshInfo(Mesh *mesh);
-    Texture *LoadTextureFromFile(const char *filePath, ID3D11SamplerState *sampler);
-    unsigned int FindOrLoadTexture(std::string file, std::vector<Texture *> &mTextures, ID3D11SamplerState *sampler);
-    unsigned int FindOrCreateMaterial(const std::string &name, std::vector<Materials> &mMaterials);
-    unsigned int CreateGroup(const std::string &name, std::vector<Group> &mGroups);
-    unsigned int CreateSubGroup(const std::string &name, int index, std::vector<Group> &mGroups);
-    std::string GetDirectoryPath(std::string path);
-    void LoadMaterialLibrary(std::string file, std::vector<Materials> &mMaterials, std::string &mPathModel, 
-                            std::vector<Texture *> &mTextures, bool &m_bNeedTangents, ID3D11SamplerState *sampler);
+    void RegisterLoader(ModelFormat modelFormat, IMeshFormatLoader* loader);
 
-    float GetMaxX() const { return maxX; }
-    float GetMinX() const { return minX; }
-    float GetMaxY() const { return maxY; }
-    float GetMinY() const { return minY; }
-    float GetMaxZ() const { return maxZ; }
-    float GetMinZ() const { return minZ; }
+    bool LoadMesh(const std::string& file, ModelFormat modelFormat, Mesh* mesh);
 
     void SetPathManager(PathManager* manager);
 

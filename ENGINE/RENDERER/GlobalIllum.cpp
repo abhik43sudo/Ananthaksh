@@ -19,6 +19,7 @@
 #include "Renderer.h"
 
 
+
 bool GlobalIllum::PreparePipeline(void)
 {
     {	
@@ -78,11 +79,73 @@ bool GlobalIllum::PreparePipeline(void)
 
 	}
 
+	{
+		D3D11_BUFFER_DESC bufferDesc;
+		ZeroMemory(&bufferDesc, sizeof(bufferDesc));
+		bufferDesc.ByteWidth = sizeof(GLOBAL_ILLUMINATION_CBUFFER);
+		bufferDesc.Usage = D3D11_USAGE_DYNAMIC;
+		bufferDesc.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+		bufferDesc.CPUAccessFlags = D3D11_CPU_ACCESS_WRITE;
+
+		HRESULT hr = Device->CreateBuffer(&bufferDesc, nullptr, &constantBuffer);
+
+		if (FAILED(hr))
+		{
+			return false;
+		}
+
+		// Initialize buffer
+
+		D3D11_MAPPED_SUBRESOURCE mappedResource;
+
+		ZeroMemory(&mappedResource, sizeof(mappedResource));
+
+		hr = DeviceContext->Map(constantBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource );
+
+		if (FAILED(hr))
+		{
+			return false;
+		}
+
+		GLOBAL_ILLUMINATION_CBUFFER* bufferData = (GLOBAL_ILLUMINATION_CBUFFER*)mappedResource.pData;
+
+		ZeroMemory(bufferData, sizeof(GLOBAL_ILLUMINATION_CBUFFER));
+
+		bufferData->indirectOnly = 0;
+
+		DeviceContext->Unmap(constantBuffer, 0);
+	}
+
 
     return true;
 }
 
-void GlobalIllum::RenderGlobalIllum()
+void GlobalIllum::UpdateBuffer(LightingMode lightingMode)
+{
+    if (!constantBuffer || !DeviceContext)
+    {
+        return;
+    }
+
+    D3D11_MAPPED_SUBRESOURCE mappedResource = {};
+
+    HRESULT hr = DeviceContext->Map(constantBuffer, 0, D3D11_MAP_WRITE_DISCARD, 0, &mappedResource );
+
+    if (FAILED(hr))
+    {
+        return;
+    }
+
+    GLOBAL_ILLUMINATION_CBUFFER* bufferData = (GLOBAL_ILLUMINATION_CBUFFER*)mappedResource.pData;
+
+    ZeroMemory(bufferData, sizeof(GLOBAL_ILLUMINATION_CBUFFER));
+
+    bufferData->indirectOnly = (lightingMode == LightingMode::LIGHTING_MODE_INDIRECT_LIGHT_ONLY) ? 1 : 0;
+
+    DeviceContext->Unmap(constantBuffer, 0);
+}
+
+void GlobalIllum::RenderGlobalIllum(LightingMode lightingMode)
 {
 	// code
 
@@ -138,6 +201,14 @@ void GlobalIllum::RenderGlobalIllum()
 	DeviceContext->PSSetShader(shader->pixelShader, nullptr, 0);
 
 
+	UpdateBuffer(lightingMode);
+
+	
+    // Bind to Pixel Shader slot b1.
+
+    DeviceContext->PSSetConstantBuffers(1, 1, &constantBuffer);
+
+	
 	// SetShaderParams
 
 	Scene *scene = renderer->GetScene();
@@ -158,9 +229,6 @@ void GlobalIllum::RenderGlobalIllum()
 	DeviceContext->VSSetConstantBuffers(2, 1, &voxelBuffer);
 	DeviceContext->PSSetConstantBuffers(2, 1, &voxelBuffer);
 	DeviceContext->GSSetConstantBuffers(2, 1, &voxelBuffer);
-
-
-
 
 
 	Texture *colorTexture = &(renderTarget->frameBufferTextures[1]); // albedoGloss
@@ -235,6 +303,7 @@ void GlobalIllum::RenderGlobalIllum()
 			DeviceContext->GSSetSamplers(bindingPoint, 1, &customTextures[i]->sampler);
 		}
 	}
+
 
 	// draw
 

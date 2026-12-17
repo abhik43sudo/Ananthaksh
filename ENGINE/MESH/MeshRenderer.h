@@ -21,19 +21,27 @@
 #include "Structinfo.h"
 
 class Mesh;
+class Renderer;
 
 class MeshRenderer
 {
+
 private:
+
+    Renderer* renderer = nullptr;
 
     bool createLayoutAndBuffers(Mesh *mesh);
 
     void sortArrays(Mesh *mesh);
 
 public:
+
     bool PrepareToRender(Mesh *mesh);
 
+    void SetRenderer(Renderer* renderer);
+
     void Deallocate();
+    
 };
 
 #endif

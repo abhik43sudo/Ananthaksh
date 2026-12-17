@@ -25,6 +25,7 @@
 #include "UIManager.h"
 #include "InputManager.h"
 #include "PathManager.h"
+#include "render_states.h"
 
 class Engine
 {
@@ -59,7 +60,13 @@ public:
 
     bool SetActiveScene(unsigned int index);
 
-    void SetRenderMode(RENDER_MODE mode);
+    void SetRenderMode(RenderMode mode);
+
+    RenderMode GetRenderMode() const;
+
+    void SetLightingMode(LightingMode mode);
+
+    LightingMode GetLightingMode() const;
 
     SceneManager* GetSceneManager();
 

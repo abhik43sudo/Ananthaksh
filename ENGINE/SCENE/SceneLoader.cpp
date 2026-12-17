@@ -62,7 +62,7 @@ bool SceneLoader::ReadColor(const std::string& line, float& r, float& g, float& 
 }
 
 
-bool SceneLoader::ReadModelPath(const std::string& line, std::string& path)
+bool SceneLoader::ReadModelPath(const std::string& line, std::string& path, ModelFormat& format)
 {
     const std::string keyword = "MODEL";
 
@@ -74,7 +74,7 @@ bool SceneLoader::ReadModelPath(const std::string& line, std::string& path)
     std::string value = line.substr(keyword.size());
 
     const std::string::size_type first = value.find_first_not_of(" \t");
-    
+
     if (first == std::string::npos)
     {
         return false;
@@ -91,18 +91,58 @@ bool SceneLoader::ReadModelPath(const std::string& line, std::string& path)
     {
         return false;
     }
+
+    // Identify file extension.
+
+    const std::string::size_type dot = value.find_last_of('.');
+
+    const std::string::size_type slash = value.find_last_of("/\\");
+
+    if (dot == std::string::npos || (slash != std::string::npos && dot < slash))
+    {
+        return false;
+    }
+
+    std::string extension = value.substr(dot);
+
+    std::transform(extension.begin(), extension.end(), extension.begin(),
+        [](unsigned char c)
+        {
+            return static_cast<char>(std::tolower(c));
+        });
+
+    std::cout << "Extension " << std::endl;
     
-    //  std::cout << "Value " << value << std::endl;
+    if (extension == ".obj")
+    {
+        format = ModelFormat::OBJ;
+    }
+    else if (extension == ".gltf")
+    {
+        format = ModelFormat::GLTF;
+    }
+    else if (extension == ".glb")
+    {
+        format = ModelFormat::GLB;
+    }
+    else if (extension == ".svg")
+    {
+        format = ModelFormat::SVG;
+    }
+    else
+    {
+        return false;
+    }
+
+    // Resolve model path
 
     path = this->pathManager->GetPath("MODELS", value.c_str());
-
-    //  std::cout << "Path " << path << std::endl;
 
     if (path.empty())
     {
         return false;
     }
-    
+
     return true;
 }
 
@@ -150,6 +190,7 @@ bool SceneLoader::AddCurrentObject( Scene* scene,
                                     float rotationY,
                                     float rotationZ,
                                     const std::string& modelPath,
+                                    ModelFormat modelFormat,
                                     bool hasM,
                                     bool hasT,
                                     bool hasS,
@@ -192,6 +233,8 @@ bool SceneLoader::AddCurrentObject( Scene* scene,
     {
         return false;
     }
+
+    object->SetModelFormat(modelFormat);
 
     // Set object transformations.
 
@@ -301,6 +344,7 @@ bool SceneLoader::LoadScene(const char* szFilename, Scene* scene)
     bool hasModel = false;
 
     std::string modelPath;
+    ModelFormat modelFormat = ModelFormat::UNKNOWN;
     std::string line;
 
     PhysicsType physicsType = PhysicsType::NONE;
@@ -405,6 +449,7 @@ bool SceneLoader::LoadScene(const char* szFilename, Scene* scene)
                                   rotationY,
                                   rotationZ,
                                   modelPath,
+                                  modelFormat,
                                   hasM,
                                   hasT,
                                   hasS,
@@ -463,6 +508,7 @@ bool SceneLoader::LoadScene(const char* szFilename, Scene* scene)
             hasPhysics = false;
 
             modelPath.clear();
+            modelFormat = ModelFormat::UNKNOWN;
             section = SECTION_OBJECT;
             continue;
         }
@@ -616,6 +662,7 @@ bool SceneLoader::LoadScene(const char* szFilename, Scene* scene)
                         //  std::cout << "[SceneLoader][ERROR] Invalid M at line "<< lineNumber << std::endl;
                         return false;
                     }
+
                     hasM = true;
                     //  std::cout << "[SceneLoader] OBJECT " << currentObjectIndex << " model index: " << currentModelIndex << std::endl;
                 }
@@ -626,6 +673,7 @@ bool SceneLoader::LoadScene(const char* szFilename, Scene* scene)
                         //  std::cout << "[SceneLoader][ERROR] Invalid T at line " << lineNumber << std::endl;
                         return false;
                     }
+
                     hasT = true;
                     //  std::cout << "[SceneLoader] OBJECT " << currentObjectIndex << " translation: " << translationX << ", " << translationY << ", " << translationZ << std::endl;
                 }
@@ -636,6 +684,7 @@ bool SceneLoader::LoadScene(const char* szFilename, Scene* scene)
                         //  std::cout << "[SceneLoader][ERROR] Invalid S at line " << lineNumber << std::endl;
                         return false;
                     }
+
                     hasS = true;
                     //  std::cout << "[SceneLoader] OBJECT " << currentObjectIndex << " scale: " << objectScale << std::endl;
                 }
@@ -646,16 +695,18 @@ bool SceneLoader::LoadScene(const char* szFilename, Scene* scene)
                         //  std::cout << "[SceneLoader][ERROR] Invalid R at line " << lineNumber << std::endl;
                         return false;
                     }
+
                     hasR = true;
                     //  std::cout << "[SceneLoader] OBJECT " << currentObjectIndex << " rotation: " << rotationX << ", " << rotationY << ", " << rotationZ << std::endl;
                 }
                 else if (line.compare(0, 6, "MODEL ") == 0)
                 {
-                    if (!ReadModelPath(line, modelPath))
+                    if (!ReadModelPath(line, modelPath, modelFormat))
                     {
                         //  std::cout << "[SceneLoader][ERROR] Failed to resolve MODEL at line " << lineNumber << std::endl;
                         return false;
                     }
+
                     hasModel = true;
                     //  std::cout << "[SceneLoader] OBJECT " << currentObjectIndex << " model path: " << modelPath << std::endl;
                 }
@@ -691,6 +742,7 @@ bool SceneLoader::LoadScene(const char* szFilename, Scene* scene)
                           rotationY,
                           rotationZ,
                           modelPath,
+                          modelFormat,
                           hasM,
                           hasT,
                           hasS,

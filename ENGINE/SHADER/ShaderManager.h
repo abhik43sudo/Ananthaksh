@@ -65,6 +65,8 @@ private:
     bool CreateSmokeShader(ShaderProgram& program);
     bool CreateFinalPassShader(ShaderProgram& program);
     bool CreateFinalPassShaderWithEffect(ShaderProgram& program);
+    bool CreateQuadShader(ShaderProgram& program);
+    bool CreateBaseShader(ShaderProgram& program);
 
 public:
 

@@ -39,7 +39,7 @@ private:
 
     bool ReadColor(const std::string& line, float& r, float& g, float& b);
 
-    bool ReadModelPath(const std::string& line, std::string& path);
+    bool ReadModelPath(const std::string &line, std::string &path, ModelFormat &modelFormat);
 
     bool AddCurrentObject(
         Scene* scene,
@@ -53,6 +53,7 @@ private:
         float rotationY,
         float rotationZ,
         const std::string& modelPath,
+        ModelFormat modelFormat,
         bool hasM,
         bool hasT,
         bool hasS,

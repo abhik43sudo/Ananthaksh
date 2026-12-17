@@ -33,6 +33,7 @@ private:
     PhysicsType physicsType = PhysicsType::NONE;
 
     std::string modelPath;
+    ModelFormat modelFormat;
     Mesh mesh;
 
     Vector3D translation;
@@ -62,6 +63,9 @@ public:
 
     void SetPhysicsType(PhysicsType type);
     PhysicsType GetPhysicsType() const;
+
+    void SetModelFormat(ModelFormat format);
+    ModelFormat GetModelFormat() const;
 
     void Deallocate();
 };

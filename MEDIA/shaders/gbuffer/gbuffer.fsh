@@ -51,5 +51,3 @@ FS_OUTPUT main(VS_OUTPUT input)
 
   	return output;
 }
-
-

@@ -36,9 +36,9 @@ const std::vector<float>& Mesh::GetTangents() const { return sTangents; }
 
 // D3D resources
 ID3D11InputLayout* Mesh::GetInputLayout() const { return inputLayout; }
-ID3D11VertexShader* Mesh::GetVertexShader() const { return vertexShader; }
-ID3D11PixelShader* Mesh::GetPixelShader() const { return pixelShader; }
-ID3D11GeometryShader* Mesh::GetGeometryShader() const { return geometryShader; }
+// ID3D11VertexShader* Mesh::GetVertexShader() const { return vertexShader; }
+// ID3D11PixelShader* Mesh::GetPixelShader() const { return pixelShader; }
+// ID3D11GeometryShader* Mesh::GetGeometryShader() const { return geometryShader; }
 
 ID3D11Buffer* Mesh::GetVertexBuffer() const { return vertexBuffer; }
 ID3D11Buffer* Mesh::GetNormalBuffer() const { return normalBuffer; }
@@ -159,15 +159,15 @@ void Mesh::SetNumIndices(unsigned int count)
 }
 
 // Shaders
-void Mesh::SetVertexShader(ID3D11VertexShader* shader)
-{
-    vertexShader = shader;
-}
+// void Mesh::SetVertexShader(ID3D11VertexShader* shader)
+// {
+//     vertexShader = shader;
+// }
 
-void Mesh::SetPixelShader(ID3D11PixelShader* shader)
-{
-    pixelShader = shader;
-}
+// void Mesh::SetPixelShader(ID3D11PixelShader* shader)
+// {
+//     pixelShader = shader;
+// }
 
 // Input layout
 void Mesh::SetInputLayout(ID3D11InputLayout* layout)
@@ -275,9 +275,9 @@ void Mesh::Deallocate()
     if (none) { none->Release(); none = nullptr; }
 
     if (inputLayout) { inputLayout->Release(); inputLayout = nullptr; }
-    if (vertexShader) { vertexShader->Release(); vertexShader = nullptr; }
-    if (pixelShader) { pixelShader->Release(); pixelShader = nullptr; }
-    if (geometryShader) { geometryShader->Release(); geometryShader = nullptr; }
+    // if (vertexShader) { vertexShader->Release(); vertexShader = nullptr; }
+    // if (pixelShader) { pixelShader->Release(); pixelShader = nullptr; }
+    // if (geometryShader) { geometryShader->Release(); geometryShader = nullptr; }
 
     if (rasterizerState) { rasterizerState->Release(); rasterizerState = nullptr; }
     if (depthStencilState) { depthStencilState->Release(); depthStencilState = nullptr; }
