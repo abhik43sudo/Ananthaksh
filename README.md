@@ -358,6 +358,17 @@ Install Windows SDK `10.0.22000.0`, or update the Windows SDK `um`, `shared`, an
 
 Run `run.bat` from the project root and preserve the original `CONFIG/` and `MEDIA/` directory structure.
 
+## Preparing OBJ Models in Blender
+
+Ananthaksh uses the Wavefront OBJ format for mesh assets. Models created or edited in Blender must be exported with the following settings:
+
+1. **Triangulate all faces.** Enable face triangulation during OBJ export, or triangulate the mesh in Blender before exporting. The engine's OBJ loader reads each face as a triangle; quads and n-gons are not supported by this loader.
+2. **Export material groups and material assignments.** Preserve the material groups when exporting so the OBJ file retains its group (`g`) and material (`usemtl`) information. The loader uses this information to organise mesh subgroups and associate them with materials.
+3. **Export the material library.** Export the companion `.mtl` file with the OBJ file. Keep the `.mtl` file and any referenced texture files available at the paths specified by the OBJ/MTL files.
+4. **Keep the asset files together in the expected resource structure.** Place the OBJ, MTL, and texture files under the appropriate locations in `MEDIA/`, and preserve their relative paths.
+
+Before adding a model to a scene, check that its OBJ file contains triangular faces and that its material group and material references are preserved.
+
 ## Configuration and Resources
 
 Configuration files are maintained under:
@@ -381,8 +392,7 @@ The knowledge, learning, and experiences gained through these institutions have 
 
 ## AI Assistance
 
-ChatGPT was used to assist with generating repetitive code segments.
-The design, implementation approach, technical decisions, integration, and validation of the project were carried out by me, drawing on my years of study and development experience in computer graphics.
+ChatGPT was used as an AI assistance tool during the development of Ananthaksh.
 
 ## Credits
 
@@ -407,19 +417,19 @@ The following books and technical publications were important references during 
 
 ### DirectX 11 Programming
 
-**Book - Introduction to 3D Game Programming with DirectX 11 by Frank Luna**
+**Introduction to 3D Game Programming with DirectX 11**
 
 A technical reference for learning and implementing DirectX 11 graphics programming concepts.
 
 ### Global Illumination
 
-**Book - GPU Pro 4 : "Rasterized Voxel-Based Dynamic Global Illumination"**
+**GPU Pro 4 — Rasterized Voxel-Based Dynamic Global Illumination**
 
 Reference for the rasterized voxel-based dynamic global illumination technique implemented in Ananthaksh.
 
 ### Shadow Techniques
 
-**Book - GPU Pro 6 : "Tile-Based Omnidirectional Shadows"**
+**GPU Pro 6 — Tile-Based Omnidirectional Shadows**
 
 Used as a technical reference for understanding tile-based omnidirectional shadow techniques and informing the point-light shadow implementation in Ananthaksh.
 

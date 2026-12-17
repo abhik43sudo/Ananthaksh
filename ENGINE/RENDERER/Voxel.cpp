@@ -127,6 +127,17 @@ void Voxel::UpdateGrid(int gridType)
 			constantBuffer->snappedGridPositions[1] = snappedGridPositions[1];
 
 			DeviceContext->Unmap(uniformBuffer_Grid, 0);
+
+	
+	// debug
+	// std::cout << std::endl;
+	// std::cout << "-------------------------" << std::endl;
+	// std::cout << "Direction - Update Grid ---------------" << std::endl;
+	// std::cout << "-------------------------" << std::endl;
+	// std::cout << "x - " << direction_Camera.x << std::endl;
+	// std::cout << "y - " << direction_Camera.y << std::endl;
+	// std::cout << "z - " << direction_Camera.z << std::endl;
+	// std::cout << "-------------------------" << std::endl;
 }
 
 void Voxel::UpdateVoxelGrid(void)

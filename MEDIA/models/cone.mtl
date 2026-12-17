@@ -1,0 +1,13 @@
+# Blender MTL File: 'None'
+# Material Count: 1
+
+newmtl None
+Ns 500
+Ka 0.8 0.8 0.8
+Kd 0.8 0.8 0.8
+Ks 0.8 0.8 0.8
+d 1
+illum 2
+map_Bump SCENE01/plaster0-nmap-scene01.dds
+map_Kd SCENE01/plaster0-scene01.dds
+map_Ks SCENE01/plaster0-specmap-scene01.dds
