@@ -1,0 +1,119 @@
+# Blender MTL File: 'None'
+# Material Count: 9
+
+newmtl Fabric01
+Ns 225.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.0 0.0 0.0
+Ni 1.450000
+d 1.000000
+illum 2
+map_Bump SCENE01/fabric1-nmap-scene01.dds
+map_Kd SCENE01/fabric1-scene01.dds
+map_Ks SCENE01/fabric1-specmap-scene01.dds
+
+newmtl Fabric03
+Ns 225.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.0 0.0 0.0
+Ni 1.450000
+d 1.000000
+illum 2
+map_Bump SCENE01/fabric3-nmap-scene01.dds
+map_Kd SCENE01/fabric3-scene01.dds
+map_Ks SCENE01/fabric3-specmap-scene01.dds
+
+newmtl Plaster00
+Ns 225.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.0 0.0 0.0
+Ni 1.000000
+d 1.000000
+illum 2
+map_Bump SCENE01/plaster0-nmap-scene01.dds
+map_Kd SCENE01/plaster0-scene01.dds
+map_Ks SCENE01/plaster0-specmap-scene01.dds
+
+newmtl Plaster01
+Ns 225.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.267068 0.267068 0.267068
+Ks 0.500000 0.500000 0.500000
+Ke 0.0 0.0 0.0
+Ni 1.000000
+d 1.000000
+illum 2
+map_Bump SCENE01/plaster1-nmap-scene01.dds
+map_Kd SCENE01/plaster1-scene01.dds
+map_Ks SCENE01/plaster1-specmap-scene01.dds
+
+newmtl WindowMaterial
+Ns 225.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.318547 0.318547 0.318547
+Ks 0.500000 0.500000 0.500000
+Ke 0.0 0.0 0.0
+Ni 1.000000
+d 1.000000
+illum 2
+map_Bump SCENE01/blackboard-nmap-scene01.dds
+map_Kd SCENE01/blackboard-scene01.dds
+map_Ks SCENE01/blackboard-specmap-scene01.dds
+
+newmtl Wood00
+Ns 225.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.214041 0.214041 0.214041
+Ks 0.500000 0.500000 0.500000
+Ke 0.0 0.0 0.0
+Ni 1.000000
+d 1.000000
+illum 2
+map_Bump SCENE01/wood0-nmap-scene01.dds
+map_Kd SCENE01/wood0-scene01.dds
+map_Ks SCENE01/wood0-specmap-scene01.dds
+
+newmtl Wood01
+Ns 225.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.318547 0.297928 0.188715
+Ks 0.500000 0.500000 0.500000
+Ke 0.0 0.0 0.0
+Ni 1.000000
+d 1.000000
+illum 2
+map_Bump SCENE01/wood1-nmap-scene01.dds
+map_Kd SCENE01/wood1-scene01.dds
+map_Ks SCENE01/wood1-specmap-scene01.dds
+
+newmtl Wood02
+Ns 225.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.0 0.0 0.0
+Ni 1.450000
+d 1.000000
+illum 2
+map_Bump SCENE01/wood2-nmap-scene01-copy.dds
+map_Kd SCENE01/wood2-scene01.dds
+map_Ks SCENE01/wood2-specmap-scene01-copy.dds
+
+newmtl Wood07
+Ns 225.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.0 0.0 0.0
+Ni 1.450000
+d 1.000000
+illum 2
+map_Bump SCENE01/wood7-nmap-scene01.dds
+map_Kd SCENE01/wood7-scene01.dds
+map_Ks SCENE01/wood7-specmap-scene01.dds

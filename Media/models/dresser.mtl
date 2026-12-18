@@ -1,0 +1,15 @@
+# Blender MTL File: 'untitled.blend'
+# Material Count: 1
+
+newmtl Wood05.003
+Ns 225.000000
+Ka 1.000000 1.000000 1.000000
+Kd 0.502886 0.309469 0.144129
+Ks 0.500000 0.500000 0.500000
+Ke 0.0 0.0 0.0
+Ni 1.000000
+d 1.000000
+illum 2
+map_Bump SCENE01/wood5-nmap-scene01.dds
+map_Kd SCENE01/wood5-scene01.dds
+map_Ks SCENE01/wood5-specmap-scene01.dds
