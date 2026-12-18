@@ -57,23 +57,23 @@ Implementation of rasterized voxel-based global illumination based on the techni
 ```text
 Ananthaksh/
 │
-├── BUILD/                  # Build output (generated)
-├── CONFIG/                 # Configuration files
-├── ENGINE/                 # Engine source code
-│   ├── AUDIO/
-│   ├── EFFECTS/
-│   ├── GEOMETRY/
-│   ├── INPUT/
-│   ├── MATH/
-│   ├── MESH/
-│   ├── PHYSICS/
-│   ├── RENDERER/
-│   ├── SCENE/
-│   ├── SHADER/
-│   ├── UF/
-│   ├── UI/
-│   └── WINDOW/
-├── EXTERNAL/                # External dependencies
+├── Build/                  # Build output (generated)
+├── Config/                 # Configuration files
+├── Engine/                 # Engine source code
+│   ├── Audio/
+│   ├── Effects/
+│   ├── Geometry/
+│   ├── Input/
+│   ├── Math/
+│   ├── Mesh/
+│   ├── Physics/
+│   ├── Renderer/
+│   ├── Scene/
+│   ├── Shader/
+│   ├── Uf/
+│   ├── Ui/
+│   └── Window/
+├── External/                # External dependencies
 │   ├── Bullet/
 │   │   ├── include/
 │   │   └── lib/x64/Release/
@@ -81,7 +81,7 @@ Ananthaksh/
 │   │   ├── includes/
 │   │   └── lib/x64/
 │   └── ImGui/
-├── MEDIA/                   # Models, textures, shaders and audio
+├── Media/                   # Models, textures, shaders and audio
 ├── main.cpp
 ├── build.bat
 ├── run.bat
