@@ -1,5 +1,4 @@
-Folder PATH listing for volume WORKSPACE
-Volume serial number is A6DD-BFC4
+[Working Directory]
 D:.
 |   build.bat
 |   directory_structure.txt
@@ -8,7 +7,7 @@ D:.
 |   README.md
 |   run.bat
 |   
-+---BUILD
++---Build
 |   |   ananthaksh.exe
 |   |   ananthaksh.ilk
 |   |   ananthaksh.pdb
@@ -59,43 +58,43 @@ D:.
 |           Voxel.obj
 |           Window.obj
 |           
-+---CONFIG
++---Config
 |       paths.ini
 |       
-+---ENGINE
++---Engine
 |   |   Engine.cpp
 |   |   Engine.h
 |   |   Engine.rc
 |   |   resource.h
 |   |   
-|   +---AUDIO
+|   +---Audio
 |   |       Audio.cpp
 |   |       Audio.h
 |   |       SDKwavefile.cpp
 |   |       SDKwavefile.h
 |   |       
-|   +---EFFECTS
+|   +---Effects
 |   |       GodRays.cpp
 |   |       GodRays.h
 |   |       Smoke.cpp
 |   |       Smoke.h
 |   |       
-|   +---GEOMETRY
+|   +---Geometry
 |   |       Sphere.cpp
 |   |       Sphere.h
 |   |       
-|   +---INPUT
+|   +---Input
 |   |       InputManager.cpp
 |   |       InputManager.h
 |   |       
-|   +---MATH
+|   +---Math
 |   |       Maths.h
 |   |       Matrix4x4.h
 |   |       Vector2D.h
 |   |       Vector3D.h
 |   |       Vector4D.h
 |   |       
-|   +---MESH
+|   +---Mesh
 |   |       Material.cpp
 |   |       Material.h
 |   |       Mesh.cpp
@@ -105,11 +104,11 @@ D:.
 |   |       MeshRenderer.cpp
 |   |       MeshRenderer.h
 |   |       
-|   +---PHYSICS
+|   +---Physics
 |   |       Physics.cpp
 |   |       Physics.h
 |   |       
-|   +---RENDERER
+|   +---Renderer
 |   |       FinalProcessor.cpp
 |   |       FinalProcessor.h
 |   |       GBuffer.cpp
@@ -132,7 +131,7 @@ D:.
 |   |       Voxel.cpp
 |   |       Voxel.h
 |   |       
-|   +---SCENE
+|   +---Scene
 |   |   |   Camera.cpp
 |   |   |   Camera.h
 |   |   |   DirectionalLight.cpp
@@ -148,31 +147,31 @@ D:.
 |   |   |   SceneObject.cpp
 |   |   |   SceneObject.h
 |   |   |   
-|   |   +---SCENE1
+|   |   +---Scene1
 |   |   |       scenedata.txt
 |   |   |       
-|   |   \---SCENE2
+|   |   \---Scene2
 |   |           scenedata.txt
 |   |           
-|   +---SHADER
+|   +---Shader
 |   |       LoadShader.cpp
 |   |       LoadShader.h
 |   |       ShaderInputLayout.h
 |   |       ShaderManager.cpp
 |   |       ShaderManager.h
 |   |       
-|   +---UF
+|   +---Uf
 |   |       Color.h
 |   |       PathManager.cpp
 |   |       PathManager.h
 |   |       stdafx.h
 |   |       Structinfo.h
 |   |       
-|   +---UI
+|   +---Ui
 |   |       UIManager.cpp
 |   |       UIManager.h
 |   |       
-|   \---WINDOW
+|   \---Window
 |           Window.cpp
 |           Window.h
 |           
@@ -1004,7 +1003,7 @@ D:.
 |               imgui_impl_win32.cpp
 |               imgui_impl_win32.h
 |               
-\---MEDIA
+\---Media
     +---audio
     |       abstract.wav
     |       impact.wav

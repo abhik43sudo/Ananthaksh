@@ -48,15 +48,16 @@ bool Engine::Initialize(HINSTANCE hInstance, int nCmdShow)
     // Load initial scenes.
 
     sceneManager.GetSceneLoader()->SetPathManager(&pathManager);
+    
 
-    if (!sceneManager.LoadScene("./ENGINE/SCENE/SCENE1/scenedata.txt"))
+    if (!sceneManager.LoadScene("./Engine/Scene/Scene1/scenedata.txt"))
     {
         Shutdown();
         
         return false;
     }
 
-    if (!sceneManager.LoadScene("./ENGINE/SCENE/SCENE2/scenedata.txt"))
+    if (!sceneManager.LoadScene("./Engine/Scene/Scene2/scenedata.txt"))
     {
         Shutdown();
         

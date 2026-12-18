@@ -598,5 +598,6 @@ void MeshRenderer::SetRenderer(Renderer* renderer)
 
 void MeshRenderer::Deallocate()
 {
-
+    // Currently this method is empty
+    // Resources are owned by Mesh.
 }
