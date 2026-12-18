@@ -43,9 +43,6 @@ private:
     std::vector<float>          sTangents;
 
     ID3D11InputLayout*          inputLayout = nullptr;
-    // ID3D11VertexShader*         vertexShader = nullptr;
-    // ID3D11PixelShader*          pixelShader = nullptr;
-    // ID3D11GeometryShader*       geometryShader = nullptr;
 
     int                         numVertices = 0;
     int                         numIndices = 0;
@@ -110,9 +107,7 @@ public:
 
     // D3D resources.
     ID3D11InputLayout* GetInputLayout() const;
-    ID3D11VertexShader* GetVertexShader() const;
-    ID3D11PixelShader* GetPixelShader() const;
-    ID3D11GeometryShader* GetGeometryShader() const;
+
 
     ID3D11Buffer* GetVertexBuffer() const;
     ID3D11Buffer* GetNormalBuffer() const;
@@ -173,8 +168,6 @@ public:
     void SetNumVertices(unsigned int);
     void SetNumIndices(unsigned int);
 
-    void SetVertexShader(ID3D11VertexShader*);
-    void SetPixelShader(ID3D11PixelShader*);
     void SetInputLayout(ID3D11InputLayout*);
 
     void SetVertexBuffer(ID3D11Buffer*);
